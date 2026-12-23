@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能助手API - 对话演示</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .config-panel {
+            background: white;
+            padding: 15px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .config-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .config-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .config-item label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #606266;
+            white-space: nowrap;
+        }
+
+        .config-item input {
+            padding: 6px 10px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 180px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #409eff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #66b1ff;
+        }
+
+        .btn-primary:disabled {
+            background-color: #a0cfff;
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            background-color: #f56c6c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #f78989;
+        }
+
+        .chat-container {
+            flex: 1;
+            margin: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            min-height: 400px;
+            max-height: calc(100vh - 280px);
+        }
+
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message.user {
+            align-items: flex-end;
+        }
+
+        .message.assistant {
+            align-items: flex-start;
+        }
+
+        .message-role {
+            font-size: 12px;
+            color: #909399;
+            margin-bottom: 4px;
+            padding: 0 8px;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background-color: #409eff;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant .message-content {
+            background-color: #f2f6fc;
+            color: #303133;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.streaming .message-content {
+            background-color: #f2f6fc;
+            color: #303133;
+            border-bottom-left-radius: 4px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .input-area {
+            padding: 15px 20px;
+            border-top: 1px solid #ebeef5;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area textarea {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            resize: none;
+            font-size: 14px;
+            min-height: 50px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-area textarea:focus {
+            border-color: #409eff;
+        }
+
+        .status-bar {
+            padding: 8px 20px;
+            background-color: #fdfdec;
+            border-top: 1px solid #ebeef5;
+            font-size: 12px;
+            color: #606266;
+        }
+
+        .status-bar .connected {
+            color: #67c23a;
+        }
+
+        .status-bar .disconnected {
+            color: #f56c6c;
+        }
+
+        .status-bar .loading {
+            color: #e6a23c;
+        }
+
+        .skc_line_think {
+            display: block;
+            border-left: 2px solid #909399;
+            padding-left: 10px;
+            font-size: 12px;
+            color: #909399;
+            margin: 4px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🤖 智能助手 API 演示</h1>
+        <p>基于 Server-Sent Events (SSE) 的流式对话展示</p>
+    </div>
+    <div class="config-panel">
+        <div class="config-row"> 
+            <div class="config-item">
+                <label>服务地址（注意跨域问题）：</label>
+                <input type="text" id="baseUrl" value="http://127.0.0.1:8080/farm2/api" placeholder="服务地址">
+            </div>
+            <div class="config-item">
+                <label>用户名：</label>
+                <input type="text" id="username" value="" placeholder="用户名">
+            </div>
+            <div class="config-item">
+                <label>密码：</label>
+                <input type="password" id="password" value="" placeholder="密码">
+            </div>
+            <div class="config-item">
+                <label>Secret：</label>
+                <input type="text" id="secret" value="" placeholder="secret">
+            </div>
+            <div class="config-item">
+                <label>指令模式：</label>
+                <input type="text" id="commandMode" value="APP_QA_DEFAULT" placeholder="指令模式">
+            </div>
+            <button class="btn btn-primary" id="btnGetToken" onclick="getToken()">获取 Token</button>
+            <button class="btn btn-danger" id="btnClearHistory" onclick="clearHistory()">清空历史</button>
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <div class="messages" id="messages"></div>
+        <div class="input-area">
+            <textarea id="userInput" placeholder="输入您的问题，按 Enter 发送，Shift+Enter 换行..."
+                onkeydown="handleKeyDown(event)"></textarea>
+            <button class="btn btn-primary" id="btnSend" onclick="sendMessage()" disabled>发送</button>
+            <button class="btn btn-danger" id="btnStop" onclick="stopGeneration()" disabled>停止</button>
+        </div>
+        <div class="status-bar">
+            状态：<span id="statusText" class="disconnected">未认证，请先获取 Token</span>
+        </div>
+    </div>
+
+    <script>
+        // 全局状态
+        let accessToken = null;
+        let currentEventSource = null;
+        let currentStreamingMessage = null;
+        // 当前流式连接对应的 baseUrl 与会话ID，停止时用于调用 /stop
+        let currentBaseUrl = null;
+        let currentSessionId = null;
+        // 保存历史会话ID列表，用于多轮对话上下文
+        let historySessionIds = [];
+
+        // DOM 元素
+        const messagesEl = document.getElementById('messages');
+        const userInputEl = document.getElementById('userInput');
+        const btnSendEl = document.getElementById('btnSend');
+        const btnStopEl = document.getElementById('btnStop');
+        const btnClearHistoryEl = document.getElementById('btnClearHistory');
+        const statusTextEl = document.getElementById('statusText');
+
+        // 获取Token
+        async function getToken() {
+            const baseUrl = document.getElementById('baseUrl').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const secret = document.getElementById('secret').value;
+
+            statusTextEl.textContent = '正在获取令牌...';
+            statusTextEl.className = 'loading';
+
+            try {
+                // 在请求体中传递认证信息获取 token
+                const response = await fetch(`${baseUrl}/v1/auth/token`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        apiUserKey: username,
+                        apiUserPwd: password,
+                        secret: secret
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.code === 1 && data.data && data.data.accessToken) {
+                    accessToken = data.data.accessToken;
+                    statusTextEl.textContent = `✓ 已认证，Token: ${accessToken.substring(0, 16)}...`;
+                    statusTextEl.className = 'connected';
+                    btnSendEl.disabled = false;
+                    addMessage('系统', '✅ 认证成功！现在可以开始对话了。', 'system');
+                } else {
+                    throw new Error(data.msg || '获取令牌失败');
+                }
+            } catch (error) {
+                statusTextEl.textContent = `获取令牌失败: ${error.message}`;
+                statusTextEl.className = 'disconnected';
+                addMessage('系统', `❌ 认证失败: ${error.message}`, 'system');
+            }
+        }
+
+        // 发送消息
+        async function sendMessage() {
+            const content = userInputEl.value.trim();
+            if (!content) return;
+            if (!accessToken) {
+                alert('请先获取 Token');
+                return;
+            }
+
+            // 添加用户消息
+            addMessage('你', content, 'user');
+            userInputEl.value = '';
+
+            // 创建助手消息占位（用于流式输出）
+            currentStreamingMessage = addMessage('AI', '', 'assistant', true);
+
+            statusTextEl.textContent = '正在创建对话会话...';
+            statusTextEl.className = 'loading';
+            btnSendEl.disabled = true;
+            btnStopEl.disabled = false;
+
+            try {
+                const baseUrl = document.getElementById('baseUrl').value;
+
+                // 1. 调用 create 接口创建会话
+                const commandMode = document.getElementById('commandMode').value;
+                const createResponse = await fetch(`${baseUrl}/v1/chat/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify({
+                        userMsg: content,
+                        commandMode: commandMode,
+                        historyIds: historySessionIds.length > 0 ? historySessionIds : undefined
+                        // 如果需要添加背景资料，可以在这里添加 materials
+                    })
+                });
+
+                const createData = await createResponse.json();
+
+                if (createData.code !== 1) {
+                    throw new Error(createData.msg || '创建会话失败');
+                }
+
+                const sessionId = createData.data.id;
+                // 将新会话ID加入历史列表，用于多轮对话上下文
+                historySessionIds.push(sessionId);
+                statusTextEl.textContent = `会话创建成功 (${sessionId.substring(0, 16)}...)，正在接收流式响应...`;
+
+                // 2. 连接 SSE 获取流式回答
+                connectSSE(baseUrl, sessionId);
+
+            } catch (error) {
+                console.error('Error:', error);
+                currentStreamingMessage.contentEl.textContent = `❌ 出错了: ${error.message}`;
+                currentStreamingMessage.el.classList.remove('streaming');
+                statusTextEl.textContent = `错误: ${error.message}`;
+                statusTextEl.className = 'disconnected';
+                btnSendEl.disabled = false;
+                btnStopEl.disabled = true;
+                currentStreamingMessage = null;
+            }
+        }
+
+        // 连接SSE - 将access_token放在URL参数中（因为EventSource不支持自定义头）
+        function connectSSE(baseUrl, sessionId) {
+            // 如果已有连接，关闭它
+            if (currentEventSource) {
+                currentEventSource.close();
+            }
+
+            // 记录当前会话，停止时调用 /stop 通知服务端终止模型生成（节省 token）
+            currentBaseUrl = baseUrl;
+            currentSessionId = sessionId;
+
+            // URL参数中携带access_token（满足框架层面认证检查）
+            currentEventSource = new EventSource(
+                `${baseUrl}/v1/chat/stream?id=${sessionId}&access_token=${accessToken}`
+            );
+
+            let fullContent = '';
+
+            currentEventSource.onmessage = function (event) {
+                try {
+                    // 跳过空消息（一些服务器会发送空注释行）
+                    if (!event.data || event.data.trim() === '') {
+                        return;
+                    }
+                    const data = JSON.parse(event.data);
+                    if (data.type === 'CONTENT') {
+                        fullContent += data.content;
+                        // 将[KG|KG]替换为空格
+                        fullContent = fullContent.replaceAll('[KG|KG]', ' ').replaceAll('[HH|HH]', '\n');
+                        if (currentStreamingMessage) {
+                            currentStreamingMessage.contentEl.innerHTML = fullContent;
+                            scrollToBottom();
+                        }
+                    } else if (data.type === 'DONE') {
+                        // 完成
+                        if (currentStreamingMessage) {
+                            currentStreamingMessage.el.classList.remove('streaming');
+                        }
+                        currentStreamingMessage = null;
+                        statusTextEl.textContent = '回答完成';
+                        statusTextEl.className = 'connected';
+                        btnSendEl.disabled = false;
+                        btnStopEl.disabled = true;
+                        currentEventSource.close();
+                        currentEventSource = null;
+                        currentBaseUrl = null;
+                        currentSessionId = null;
+                    } else if (data.type === 'SYS_MSG') {
+                        // 系统消息
+                        fullContent += `\n\n💡 ${data.content}\n`;
+                        fullContent = fullContent.replaceAll('[KG|KG]', ' ').replaceAll('[HH|HH]', '\n');
+                        if (currentStreamingMessage) {
+                            currentStreamingMessage.contentEl.innerHTML = fullContent;
+                            scrollToBottom();
+                        }
+                    }
+                } catch (error) {
+                    // 如果不是标准JSON格式，直接作为纯文本内容追加
+                    // 这种兼容处理是为了支持某些流式输出方式
+                    if (currentStreamingMessage && event.data && event.data.trim() !== '') {
+                        fullContent += event.data;
+                        // 将[KG|KG]替换为空格
+                        fullContent = fullContent.replaceAll('[KG|KG]', ' ').replaceAll('[HH|HH]', '\n');
+                        currentStreamingMessage.contentEl.innerHTML = fullContent;
+                        scrollToBottom();
+                    }
+                    // 仅在调试时记录
+                    // console.debug('Parse debug:', event.data);
+                }
+            };
+
+            // EventSource 设计：服务端主动关闭连接总会触发 onerror
+            // 这是正常行为，不需要当成错误提示用户
+            currentEventSource.onopen = function () {
+                console.log('✓ SSE connection opened');
+                statusTextEl.textContent = '已连接，正在接收AI回答...';
+                statusTextEl.className = 'loading';
+            };
+
+            currentEventSource.onerror = function () {
+                // 服务端关闭连接总会触发 onerror，静默处理即可
+                console.log('ℹ SSE connection closed by server');
+                if (currentEventSource) {
+                    currentEventSource.close();
+                }
+                currentBaseUrl = null;
+                currentSessionId = null;
+                // 如果还在流式传输中，说明是意外断开
+                if (currentStreamingMessage) {
+                    currentStreamingMessage.el.classList.remove('streaming');
+                    currentStreamingMessage.contentEl.innerHTML += '\n\n[连接已关闭]';
+                    statusTextEl.textContent = '连接已关闭';
+                    statusTextEl.className = 'connected';
+                    btnSendEl.disabled = false;
+                    btnStopEl.disabled = true;
+                    currentStreamingMessage = null;
+                    currentEventSource = null;
+                }
+            };
+        }
+
+        // 停止生成
+        function stopGeneration() {
+            // 先通知服务端终止模型生成（关闭上游 HTTP、停止继续生成以节省 token），
+            // 再关闭本地 SSE 连接。/stop 幂等，fire-and-forget，失败不影响本地收尾。
+            if (currentBaseUrl && currentSessionId && accessToken) {
+                fetch(`${currentBaseUrl}/v1/chat/stop`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify({ id: currentSessionId })
+                }).catch(() => { });
+            }
+            if (currentEventSource) {
+                currentEventSource.close();
+                currentEventSource = null;
+            }
+            currentBaseUrl = null;
+            currentSessionId = null;
+            if (currentStreamingMessage) {
+                currentStreamingMessage.el.classList.remove('streaming');
+                currentStreamingMessage.contentEl.innerHTML += '\n\n[用户已停止生成]';
+                currentStreamingMessage = null;
+            }
+            statusTextEl.textContent = '已停止';
+            statusTextEl.className = 'connected';
+            btnSendEl.disabled = false;
+            btnStopEl.disabled = true;
+        }
+
+        // 添加消息到界面
+        function addMessage(role, content, type, isStreaming = false) {
+            const messageEl = document.createElement('div');
+            messageEl.className = `message ${type}${isStreaming ? ' streaming' : ''}`;
+
+            const roleEl = document.createElement('div');
+            roleEl.className = 'message-role';
+            roleEl.textContent = role;
+
+            const contentEl = document.createElement('div');
+            contentEl.className = 'message-content';
+            contentEl.textContent = content;
+
+
+            messageEl.appendChild(roleEl);
+            messageEl.appendChild(contentEl);
+            messagesEl.appendChild(messageEl);
+
+            scrollToBottom();
+
+            return {
+                el: messageEl,
+                contentEl: contentEl
+            };
+        }
+
+        // 滚动到底部
+        function scrollToBottom() {
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        // 处理键盘快捷键
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // 清空历史对话和历史会话ID
+        function clearHistory() {
+            messagesEl.innerHTML = '';
+            historySessionIds = [];
+
+            // 如果有正在进行的流式连接，关闭它
+            if (currentEventSource) {
+                currentEventSource.close();
+                currentEventSource = null;
+            }
+            if (currentStreamingMessage) {
+                currentStreamingMessage = null;
+            }
+
+            // 重置按钮状态
+            btnSendEl.disabled = !accessToken;
+            btnStopEl.disabled = true;
+
+            addMessage('系统', '✅ 历史已清空，可以开始新的对话了。', 'system');
+            statusTextEl.textContent = accessToken ? '✓ 已认证，等待提问' : '未认证，请先获取 Token';
+            statusTextEl.className = accessToken ? 'connected' : 'disconnected';
+        }
+
+        // 页面加载完成后聚焦
+        window.onload = function () {
+            userInputEl.focus();
+        };
+    </script>
+</body>
+
+</html>

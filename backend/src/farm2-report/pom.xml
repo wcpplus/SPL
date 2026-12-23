@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-report</artifactId>
+    <version>1.0.0</version>
+    <dependencies>
+        <!-- 参数读取走 base 层 FarmParameterInter 接口（实现 FarmParameter 在 farm2-auth），
+             使 report 不反向依赖 auth，为 auth 合并 local-user 后依赖 report 解除循环 -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <!-- EasyExcel：SAX 流式读写 + 代码列模型，替代旧 JXLS 模板方案（POI 版本由根 pom 统一 5.4.0） -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>easyexcel</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

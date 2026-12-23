@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "normalizer": {
+        "lowercase_normalizer": {
+          "type": "custom",
+          "filter": ["lowercase"]
+        }
+      },
+      "analyzer": {
+        "ik_max_word": { "type": "ik_max_word" },
+        "ik_smart": { "type": "ik_smart" }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id":        { "type": "keyword" },
+      "model":     { "type": "keyword" },
+      "knowId":    { "type": "keyword" },
+      "questionId":{ "type": "keyword" },
+      "fileId":    { "type": "keyword" },
+      "appId":     { "type": "keyword" },
+      "userKey":   { "type": "keyword" },
+      "etime":     { "type": "keyword" },
+
+      "typeIds":   { "type": "keyword" },
+      "tagKeys":   { "type": "keyword", "normalizer": "lowercase_normalizer" },
+
+      "title":     { "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart",
+                     "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } } },
+      "text":      { "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart" },
+      "userName":  { "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart" },
+      "tagTitles": { "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart",
+                     "fields": { "keyword": { "type": "keyword", "ignore_above": 1024 } } },
+      "typeTitles":{ "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart",
+                     "fields": { "keyword": { "type": "keyword", "ignore_above": 1024 } } }
+    }
+  }
+}

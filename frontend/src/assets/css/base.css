@@ -1,0 +1,769 @@
+:root {
+  --el-skc-theme-body-back-c: #f4f6f9;
+  --el-skc-theme-primary-back-c: #828f9a;
+  --el-skc-theme-color: #7ba1d7;
+  --el-skc-theme-h-color: #4379c6;
+  --el-skc-theme-gray-color: rgb(248, 248, 250);
+  --el-farms-win-bg-color: #f4f6f9;
+  --el-skc-background-gray: #F8F8FA;
+}
+
+html,
+body {
+  font-family: var(--el-font-family);
+}
+
+html,
+body,
+#app,
+.el-container {
+  padding: 0px;
+  margin: 0px;
+  height: 100%;
+}
+
+/* Firefox GPU渲染白屏修复：切换Tab后合成层不重绘问题 */
+/* 注意：不能在 #app 上使用 transform，否则会导致所有 position:fixed 元素失效 */
+#app {
+  /* 强制创建独立的堆叠上下文，不影响 fixed 定位 */
+  isolation: isolate;
+}
+
+code {
+  font-size: .875em;
+  color: #d63384;
+  word-wrap: break-word;
+  background-color: var(--el-color-danger-light-9);
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+
+.el-main,
+.el-footer,
+.el-header {
+  padding: 0px;
+}
+
+.el-footer,
+.el-header {
+  height: auto !important;
+}
+
+:root {
+
+  --el-menu-hover-bg-color: #f0f1f5;
+  --el-menu-text-color: #25396f;
+  --el-menu-active-color: #435ebe;
+  --el-menu-item-height: 50px;
+  --el-color-primary: #4379c6;
+  --el-color-success: #4fbe87;
+  --el-color-warning: #e6a23c;
+  --el-color-danger: #ef6d59;
+  --el-menu-item-font-size: 14px;
+  --el-text-color-primary: #25396f;
+  --el-pagination-font-size: 12px;
+}
+
+hr {
+  padding: 0px;
+  margin: 20px 0px;
+  border: #eeeeee solid 1px;
+}
+
+/* 表格宽度样式 - 使用内联样式优先 */
+.farm-content .ProseMirror table {
+  box-sizing: border-box;
+}
+
+p {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+ul {
+  margin-top: 14px;
+  margin-bottom: 14px;
+  padding-left: 40px;
+}
+
+h1 {
+  margin-top: 17px;
+  margin-bottom: 17px;
+}
+
+h4 {
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+/****/
+.farm-content {
+  font-size: 16px;
+  padding: 20px;
+  color: #555555;
+  overflow-x: auto;
+  min-width: 0;
+  line-height: 1.7;
+}
+
+.farm-content blockquote {
+  padding: 10px;
+  background-color: #f2f2f2;
+  border-left: 6px solid #b3b3b3;
+  word-break: break-word;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5em;
+  margin: 0 0 20px;
+  border-radius: 4px;
+}
+
+.farm-content blockquote p {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.farm-content p {
+  line-height: 1.7;
+  min-height: 1em;
+  overflow-wrap: break-word;
+  word-break: break-all;
+}
+
+.farm-content H1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+  padding-left: 24px;
+  position: relative;
+}
+
+.farm-content H2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+  padding-left: 24px;
+  position: relative;
+}
+
+.farm-content H3 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 18px;
+  font-weight: 700;
+  padding-left: 24px;
+  position: relative;
+}
+
+.farm-content h1::before,
+.farm-content h2::before,
+.farm-content h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  /* 垂直居中 */
+  width: 12px;
+  /* 色块宽度 */
+  height: 24px;
+  /* 色块高度 */
+  border-radius: 4px;
+  /* 圆角（设为高度的一半可得胶囊形，这里用小圆角） */
+  background-color: #AAAAAA;
+  /* 默认灰色 */
+}
+
+/* 分别设置不同标题的颜色 */
+.farm-content h1::before {
+  background-color: #333333;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.farm-content h2::before {
+  background-color: #999999;
+  height: 26px;
+  border-radius: 5px;
+}
+
+.farm-content h3::before {
+  background-color: #cccccc;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.farm-content table {
+
+  h3,
+  h1,
+  h2 {
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+
+  ul,
+  ol {
+    margin: 0px;
+    padding-left: 20px;
+  }
+}
+
+.farm-content code {
+  background-color: #eff1f3;
+  font-size: 0.9em;
+  padding: 2px 8px 2px 8px;
+  border-radius: 4px;
+  color: #d63384;
+  margin: 0px 2px;
+  word-wrap: break-word;
+  /* 防止长单词溢出容器 */
+  word-break: break-all;
+}
+
+.farm-content pre {
+  position: relative;
+  background-color: rgba(17, 17, 51, 0.02);
+  overflow: auto;
+  padding: 8px;
+  border-radius: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border: 2px solid #F0F0F2;
+  border-top: 20px solid #F0F0F2;
+  line-height: 1.5em;
+  font-size: 14px;
+  color: #333333;
+}
+
+/* 代码块语言标签 */
+.farm-content pre code[class*="language-"]::before,
+.farm-content pre code.hljs::before {
+  content: attr(data-language);
+  position: absolute;
+  top: -20px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #999999;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.farm-content pre code {
+  padding: 0px 0px;
+  margin-left: 0px;
+  margin-right: 0px;
+  background-color: transparent;
+  color: #333333;
+  font-family: 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+  max-height: calc(100vh - 320px);
+  overflow-y: auto;
+}
+
+/* 高亮后的代码块：由 highlight.js 主题控制颜色 */
+.farm-content pre code.hljs {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.farm-content img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.farm-content a {
+  text-decoration: none;
+  color: var(--el-menu-active-color);
+}
+
+.farm-content .video-wrapper {
+  padding: 4px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid var(--el-color-primary-light-9);
+  background-color: #333333;
+  padding-bottom: 0px;
+  margin: auto;
+  width: fit-content;
+
+  video {
+    background-color: #333333;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 10px;
+    height: 400px;
+    max-height: 100vh;
+    /* 确保视频的最大高度不会超过视口高度 */
+  }
+}
+
+.tiptap .video-wrapper {
+  cursor: pointer;
+  border: 20px solid var(--el-color-primary-light-9);
+  margin: auto;
+  width: fit-content;
+
+  video {
+    height: 250px;
+  }
+}
+
+/* 设置整个表格的边框样式 */
+.farm-content table {
+  border-collapse: collapse;
+  margin: 0;
+  overflow: hidden;
+  max-width: 100%;
+  background-color: #ffffff;
+  margin-bottom: 20px;
+
+  td,
+  th {
+    min-width: 1em;
+    border: 1px solid #ced4da;
+    padding: 8px 18px;
+    vertical-align: top;
+    box-sizing: border-box;
+    position: relative;
+
+    >* {
+      margin-bottom: 0;
+    }
+  }
+
+  th {
+    font-weight: bold;
+    text-align: left;
+    background-color: #f1f3f5;
+  }
+
+  .selectedCell:after {
+    z-index: 2;
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(200, 200, 255, 0.4);
+    pointer-events: none;
+  }
+
+  .column-resize-handle {
+    position: absolute;
+    right: -2px;
+    top: 0;
+    bottom: -2px;
+    width: 6px;
+    background-color: #adf;
+    cursor: e-resize;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.skc-wdap-html.farm-content {
+  max-height: calc(100vh - 200px);
+
+  table {
+    width: auto;
+  }
+}
+
+/* 更保险的做法：直接作用于单元格 */
+.skc-wdap-html.farm-content table td,
+.skc-wdap-html.farm-content table th {
+  white-space: nowrap;
+  /* 不换行 */
+  padding: 8px;
+  /* 可选：美化 */
+  vertical-align: top;
+  /* 可选 */
+}
+
+
+/**/
+.skc-wdap-html.farm-content .skc-fit-window-table td,
+.skc-wdap-html.farm-content .skc-fit-window-table th {
+   white-space: normal ;
+}
+
+
+
+.el-button:focus-visible {
+  border: 0px solid #f4f4f5;
+  outline: none;
+}
+
+.el-popper {
+  margin-top: -6px;
+}
+
+.skc-file {
+  position: relative;
+  background-color: #f8f5dd;
+  border: 1px dotted #dbd6b3;
+  padding: 10px;
+  font-size: 12px;
+  color: #999999;
+  border-radius: 8px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+
+  img {
+    max-height: 64px;
+    max-width: 100%;
+    border-radius: 8px;
+  }
+
+  .min_icon {
+    position: absolute;
+    opacity: 0.6;
+    margin-left: -36px;
+    margin-top: 56px;
+    height: 40px;
+  }
+
+  .content_icon {
+    max-height: 96px;
+  }
+}
+
+.farm-view-content .skc-file {
+  cursor: pointer;
+  width: 100%;
+  margin: 10px auto;
+}
+
+.farm-view-content .skc-file img {
+  /* cursor: default;*/
+  margin-bottom: 10px;
+}
+
+.farm-view-content .skc-file:hover {
+  background-color: #f9f7eb;
+}
+
+.skc-graph {
+  position: relative;
+  background-color: #ffffff;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 2px dashed rgb(142, 158, 215, 0.5);
+  text-align: center;
+
+  .skc-text-box {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    background-color: var(--el-skc-theme-color);
+    padding: 4px 20px;
+    font-size: 14px;
+    opacity: 0.8;
+
+    .skc-text {
+      color: #ffffff;
+    }
+  }
+
+  .vue-flow__minimap {
+    opacity: 0.1;
+  }
+
+  .vue-flow__node .vue-flow__handle {
+    opacity: 0.2;
+    background-color: #555555;
+  }
+}
+
+.farm-view-content .skc-graph {
+  max-width: 1200px;
+  margin: 10px auto !important;
+}
+
+.skc-graph:hover {
+  border: 1px solid rgb(142, 158, 215, 0.6);
+  cursor: pointer;
+
+  .vue-flow__minimap {
+    opacity: 1;
+  }
+}
+
+.farm-view-content .skc-graph {
+  border: 2px dashed rgb(142, 158, 215, 0.2);
+  max-height: 800px;
+  margin: 10px 0px;
+}
+
+.farm-view-content .skc-graph:hover {
+  border: 2px dashed rgb(142, 158, 215, 0.6);
+
+  .flow-container {
+    background-color: #fbfdff;
+  }
+}
+
+
+.farm-editor-box .skc-graph {
+  max-width: 500px;
+  border: 2px solid rgb(142, 158, 215, 0.5);
+  margin: 10px auto;
+}
+
+
+
+.farm-editor-box .skc-graph:hover {
+  opacity: 0.8;
+}
+
+
+
+.skc-link-card {
+  display: inline-block;
+  background-color: var(--el-skc-background-gray);
+  /* 或者保持block并用下面的margin方法 */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+  cursor: pointer;
+  border-radius: 8px;
+  max-width: 300px;
+  border: 1px solid #dddddd;
+  display: flex;
+  /* 垂直居中 */
+  gap: 10px;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+
+  img {
+    border-radius: 4px;
+  }
+
+  .skc-text-box {
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #cccccc;
+
+    .skc-text {
+      font-size: 14px;
+      color: #666666;
+      display: block;
+    }
+
+    .skc-link {
+      font-size: 12px;
+      white-space: nowrap;
+      width: 100%;
+    }
+  }
+
+  /* 图片和文字之间的间距 */
+  /* 水平居中 */
+  img {
+    max-height: 64px;
+    max-width: 96px;
+  }
+}
+
+.skc-link-card:hover {
+  border: 1px solid #dddddd;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.farm-view-content .skc-link-card {
+  cursor: pointer;
+}
+
+.ProseMirror {
+  white-space: pre-wrap;
+  /* 确保正确处理空白字符和换行符 */
+  word-wrap: break-word;
+  /* 防止长单词溢出容器 */
+}
+
+.farm-view-content li p {
+  margin-bottom: 4px;
+}
+
+.el-popper.is-skc {
+  /* 组件提示框的自定义样式
+  <el-tooltip placement="top" effect="skc">
+  */
+  padding: 6px 12px;
+  background-color: var(--el-farms-win-bg-color);
+  border: 1px solid var(--el-color-primary-light-3);
+}
+
+.el-popper.is-skc .el-popper__arrow::before {
+  /* 组件提示框（下方箭头）的自定义样式
+   <el-tooltip placement="top" effect="skc">
+   */
+  background-color: var(--el-farms-win-bg-color);
+  right: 0;
+  border: 1px solid var(--el-color-primary-light-3);
+}
+
+.el-form-item.is-error .upload-demo {
+  border: 1px dashed red;
+  border-radius: 5px;
+}
+
+.farm-know-title-box {
+  padding: 20px;
+  padding-top: 0px;
+  padding-left: 0px;
+  color: #666666;
+  height: calc(100vh - 150px);
+  max-height: calc(100vh - 150px);
+  overflow: auto;
+
+  .farm-konw-inside {
+    border-left: 4px solid #eeeeee;
+    padding-top: 1px;
+    padding-bottom: 1px;
+
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .leve1 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 16px 0px 16px -4px;
+      padding-left: 10px;
+      color: #666;
+      border-left: 4px solid #bbbbbb;
+    }
+
+    .leve2 {
+      font-size: 14px;
+      margin-left: 1em;
+      margin: 16px 0px 16px -4px;
+      padding-left: 16px;
+      color: #666;
+      border-left: 4px solid #dddddd;
+    }
+
+    .leve3 {
+      font-size: 14px;
+      margin-left: 2em;
+      color: #aaaaaa;
+      margin: 16px 0px 16px -4px;
+      padding-left: 22px;
+      border-left: 4px solid #eeeeee;
+    }
+
+    .link:hover {
+      cursor: pointer;
+      color: #f3616d;
+    }
+  }
+}
+
+/************************************打印******************************************/
+/* 打印时隐藏不需要的元素 */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  /* 只显示 .skc-print-box 及其子元素 */
+  .skc-print-box,
+  .skc-print-box * {
+    visibility: visible;
+  }
+
+  /* 重置位置和尺寸，确保完整显示 */
+  .skc-print-box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 20px !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+  }
+
+  /* 可选：隐藏某些内部元素（如“已删除”标签、操作按钮等） */
+  .skc-print-box .el-button,
+  .skc-print-box .know_tools_bar,
+  .skc-print-box .el-affix,
+  .skc-graph,
+  .el-popper,
+  .skc-print-box file_view_win,
+  .skc-print-box know_bookmark {
+    display: none !important;
+  }
+
+  .skc-print-box pre {
+    background: none !important;
+    border: 1px solid #ccc !important;
+    padding: 12px !important;
+    white-space: pre-wrap !important;
+    /* 防止横向溢出 */
+    word-break: break-all;
+    overflow: visible !important;
+  }
+}
+
+
+
+.skc-content-box {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/*-------------------------------主题------开始---------------------------------*/
+
+/*-默认主题--------- */
+.skc-theme-headbox {
+  display: flex;
+  width: 100%;
+  background-color: #ffffff;
+
+  .mini-logo-box {
+    color: #555555;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   el-select 下拉选项 hover 高亮：内嵌圆角条（2026-11-04）
+   EP 默认选项 hover 是通栏矩形：a) 探出面板圆角边界；b) 长列表虚拟滚动
+   宽度计算偏宽时右侧溢出列表。统一改两侧收 8px + 选项 6px 圆角 + 面板裁切，
+   全工程所有下拉一致生效；选项左右 padding 保持 EP 默认（给选中勾留位）。
+   ------------------------------------------------------------------------ */
+.el-select-dropdown {
+  overflow: hidden;
+}
+.el-select-dropdown__list {
+  padding: 6px 8px;
+}
+/* EP 虚拟滚动长列表变体自带 margin 6px 0 + padding 0，仅补两侧内缩防纵向叠加 */
+.el-select-dropdown__list.el-vl__window {
+  padding: 0 8px;
+}
+.el-select-dropdown__item {
+  border-radius: 6px;
+}
+/* 外壳卡片同步裁切：任何内层宽度抖动（弹窗动画期 min-width 测量滞后等）都不外溢 */
+.el-select__popper {
+  overflow: hidden;
+  border-radius: var(--el-border-radius-base);
+}

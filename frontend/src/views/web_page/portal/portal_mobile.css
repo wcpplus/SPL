@@ -1,0 +1,215 @@
+/* ============================================================
+   SPL 人力资源门户（移动 /home）样式
+   - 全部样式挂在 .spl-portal-m 作用域下，与 PC portal.css（.spl-portal）并存互不影响
+   - 视觉口径与 PC 一致：扁平纯色、主色 #4D70CE、禁渐变（移动专项方案 v1.1）
+   - 微信内置浏览器兼容：不用 backdrop-filter；safe-area 用 env()
+   ============================================================ */
+.spl-portal-m{
+  --brand-50:#EEF3FB;--brand-100:#E2EBF8;--brand-200:#C4CFEE;--brand-300:#9EB1E3;
+  --brand-400:#7B94D7;--brand-500:#4D70CE;--brand-600:#3459BC;--brand-700:#2B4A9C;
+  --success:#4FBE87;--success-600:#3EA571;--success-bg:#EAF8F1;
+  --warning:#E6A23C;--warning-600:#C0842A;--warning-bg:#FDF6EC;
+  --danger:#EF6D59;--danger-600:#D5543F;--danger-bg:#FDEEEA;
+  /*绩效紫（色值与 PC 门户 portal.css 同尺，移动作用域内自备变量免跨作用域依赖）*/
+  --perf:#7C5CD6;--perf-600:#6548C0;--perf-bg:#F1EDFC;
+  --t1:#25396F;--t2:#606266;--t3:#909399;--t4:#C0C4CC;
+  --line:#E5E9F0;--line-2:#EFF2F7;
+  --font-num:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --sh-card:0 1px 2px rgba(20,42,82,.04),0 10px 26px -14px rgba(35,74,132,.16);
+  color:var(--t2);font-size:14px;line-height:22px;
+  min-height:100vh;background-color:#F4F6F9;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.spl-portal-m .tnum{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:-.015em}
+.spl-portal-m .hi{width:1em;height:1em;flex:none}
+.spl-portal-m .el-icon svg{width:100%;height:100%}
+.spl-portal-m button{font-family:inherit}
+
+/* ---------------- 头栏 ---------------- */
+.spl-portal-m .m-top{position:sticky;top:0;z-index:50;height:54px;display:flex;align-items:center;gap:10px;
+  padding:0 14px;background:#fff;border-bottom:1px solid var(--line)}
+.spl-portal-m .m-logo{display:flex;align-items:center;gap:8px;flex:none}
+.spl-portal-m .m-logo-img{height:26px;width:auto;display:block}
+.spl-portal-m .m-logo-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--brand-500);color:#fff}
+.spl-portal-m .m-logo-mark .hi{width:17px;height:17px}
+.spl-portal-m .m-title{font-size:15px;font-weight:800;color:var(--t1);letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spl-portal-m .m-tools{margin-left:auto;display:flex;align-items:center;gap:2px}
+.spl-portal-m .m-hicon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  color:var(--t2);cursor:pointer;transition:background .15s,color .15s}
+.spl-portal-m .m-hicon:active{background:var(--brand-50);color:var(--brand-600)}
+.spl-portal-m .m-hicon .hi{width:19px;height:19px}
+.spl-portal-m .m-hicon .hi.spinning{animation:m-spin .8s linear infinite}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+/*头栏用户头像钮：与图标钮同尺（40 圆），照片撑满裁切；无照片显品牌色首字*/
+.spl-portal-m .m-havatar{overflow:hidden;background:var(--brand-100);color:var(--brand-600);
+  font-size:15px;font-weight:700;padding:0}
+.spl-portal-m .m-havatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.spl-portal-m .m-havatar:active{background:var(--brand-200)}
+
+/* ---------------- 主体 ---------------- */
+.spl-portal-m .m-body{padding:14px 12px 40px}
+.spl-portal-m .m-loading{height:60vh}
+.spl-portal-m .m-date{display:flex;align-items:center;gap:6px;margin:0 4px 12px;font-size:12px;color:var(--t3)}
+.spl-portal-m .m-date .hi{width:13px;height:13px;color:var(--brand-500)}
+.spl-portal-m .m-sec{display:flex;align-items:center;gap:8px;margin:18px 4px 10px}
+.spl-portal-m .m-sec h2{margin:0;font-size:15px;font-weight:700;color:var(--t1)}
+.spl-portal-m .m-sec .m-sec-ico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:var(--brand-100);color:var(--brand-600)}
+.spl-portal-m .m-sec .m-sec-ico .hi{width:14px;height:14px}
+.spl-portal-m .m-sec .m-sec-more{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--brand-600);
+  display:flex;align-items:center;gap:2px;cursor:pointer;padding:6px 4px}
+.spl-portal-m .m-sec .m-sec-more .hi{width:13px;height:13px}
+
+/* ---------------- KPI 紧凑栅格（首卡通栏 + 2×2，走查拍板：不滑动） ---------------- */
+.spl-portal-m .m-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spl-portal-m .m-kpi{background:#fff;border:1px solid rgba(214,226,242,.75);border-radius:16px;
+  box-shadow:var(--sh-card);padding:11px 14px;cursor:pointer;transition:transform .15s}
+.spl-portal-m .m-kpi:active{transform:scale(.97)}
+.spl-portal-m .m-kpi-lead{grid-column:1 / -1;display:flex;align-items:center;
+  background:var(--brand-500);border-color:transparent;color:#fff}
+.spl-portal-m .m-kpi-name{font-size:12px;color:var(--t2);white-space:nowrap}
+.spl-portal-m .m-kpi-lead .m-kpi-name{font-size:13px;color:rgba(255,255,255,.85)}
+.spl-portal-m .m-kpi-num{display:block;margin-top:4px;font-size:22px;line-height:26px;font-weight:800;color:var(--t1)}
+.spl-portal-m .m-kpi-lead .m-kpi-num{margin:0 0 0 auto;font-size:26px;line-height:30px;color:#fff}
+.spl-portal-m .m-kpi-num small{font-size:12px;font-weight:500;margin-left:2px;color:var(--t3)}
+.spl-portal-m .m-kpi-lead .m-kpi-num small{color:rgba(255,255,255,.75)}
+
+/* ---------------- 生命周期整卡五等分（不滑动） ---------------- */
+.spl-portal-m .m-lane-card{display:flex;background:#fff;border:1px solid rgba(214,226,242,.75);
+  border-radius:16px;box-shadow:var(--sh-card);padding:12px 2px}
+.spl-portal-m .m-lane-item{flex:1 1 0;min-width:0;text-align:center;cursor:pointer;
+  border-right:1px solid var(--line-2)}
+.spl-portal-m .m-lane-item:last-child{border-right:0}
+.spl-portal-m .m-lane-item:active{background:var(--brand-50)}
+.spl-portal-m .m-ln-ico{width:26px;height:26px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand-100);color:var(--brand-600)}
+.spl-portal-m .m-ln-ico .hi{width:14px;height:14px}
+.spl-portal-m .m-ln-num{margin-top:4px;font-size:17px;line-height:20px;font-weight:800;color:var(--t1)}
+.spl-portal-m .m-ln-name{margin-top:1px;padding:0 2px;font-size:11px;color:var(--t3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spl-portal-m .m-ln-mo{margin-left:2px;font-size:9px;font-weight:600;color:var(--brand-600)}
+
+/* ---------------- HR 待办 ---------------- */
+.spl-portal-m .m-todo-card{background:#fff;border:1px solid rgba(214,226,242,.75);border-radius:18px;
+  box-shadow:var(--sh-card);padding:2px 14px}
+.spl-portal-m .m-todo-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 0;
+  border-bottom:1px solid var(--line-2);cursor:pointer}
+.spl-portal-m .m-todo-row:last-child{border-bottom:0}
+.spl-portal-m .m-todo-row:active{background:var(--brand-50)}
+.spl-portal-m .m-todo-ico{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:var(--brand-50);color:var(--brand-600)}
+.spl-portal-m .m-todo-ico .hi{width:19px;height:19px}
+.spl-portal-m .m-todo-main{flex:1;min-width:0}
+.spl-portal-m .m-todo-title{font-size:14px;font-weight:600;color:var(--t1);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spl-portal-m .m-todo-sub{font-size:12px;color:var(--t3);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spl-portal-m .m-todo-cnt{flex:none;font-size:19px;font-weight:800;color:var(--t1)}
+.spl-portal-m .m-todo-cnt small{font-size:11px;font-weight:500;color:var(--t3);margin-left:2px}
+.spl-portal-m .m-todo-zero .m-todo-main,.spl-portal-m .m-todo-zero .m-todo-cnt,.spl-portal-m .m-todo-zero .m-todo-ico{opacity:.45}
+.spl-portal-m .m-chev{flex:none;color:var(--t4)}
+.spl-portal-m .m-chev .hi{width:15px;height:15px}
+.spl-portal-m .m-todo-empty{padding:34px 0;text-align:center;color:var(--t3);font-size:13px}
+/*P6-9 待点评面谈段超限提示：浅色小字，不与待办行抢视觉*/
+.spl-portal-m .m-todo-more{padding:10px 4px 4px;text-align:center;color:var(--t3);font-size:12px}
+
+/* ---------------- 视图胶囊（canHr 头栏：HR/员工视图切换） ---------------- */
+.spl-portal-m .m-seg{display:inline-flex;background:var(--brand-50);border-radius:999px;padding:2px;flex:none}
+.spl-portal-m .m-seg button{border:0;background:transparent;padding:4px 12px;border-radius:999px;
+  font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.spl-portal-m .m-seg button.active{background:var(--brand-500);color:#fff}
+
+/* ---------------- 员工 hero（主色实底，我的信息 + 四格统计） ---------------- */
+.spl-portal-m .m-hero{background:var(--brand-500);border-radius:18px;color:#fff;padding:16px 16px 6px;
+  box-shadow:var(--sh-card)}
+.spl-portal-m .m-hero-top{display:flex;align-items:center;gap:12px}
+.spl-portal-m .m-hero-av{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;
+  background:rgba(255,255,255,.18);display:grid;place-items:center;
+  font-size:20px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.spl-portal-m .m-hero-av img{width:100%;height:100%;object-fit:cover}
+/*可点击的大头像：打开个人信息修改（触屏无 hover，仅保留小手语义）*/
+.spl-portal-m .avatar-editable{cursor:pointer}
+.spl-portal-m .m-hero-name{font-size:18px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.spl-portal-m .m-hero-login{font-size:12px;font-weight:500;color:rgba(255,255,255,.75)}
+.spl-portal-m .m-hero-tag{font-size:10px;font-weight:600;padding:1px 8px;border-radius:999px;
+  background:rgba(255,255,255,.2);color:#fff}
+.spl-portal-m .m-hero-meta{margin-top:5px;font-size:12px;color:rgba(255,255,255,.85);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spl-portal-m .m-hero-link{margin-left:auto;flex:none;display:flex;align-items:center;gap:2px;
+  font-size:12px;font-weight:600;color:#fff;cursor:pointer;padding:6px 2px}
+.spl-portal-m .m-hero-link .hi{width:13px;height:13px}
+.spl-portal-m .m-hero-bricks{display:flex;margin-top:13px;border-top:1px solid rgba(255,255,255,.2)}
+.spl-portal-m .m-brick{flex:1 1 0;min-width:0;text-align:center;padding:10px 2px 9px;cursor:pointer;
+  border-right:1px solid rgba(255,255,255,.16)}
+.spl-portal-m .m-brick:last-child{border-right:0}
+.spl-portal-m .m-brick:active{background:rgba(255,255,255,.08)}
+.spl-portal-m .m-brick-num{font-size:18px;line-height:22px;font-weight:800}
+.spl-portal-m .m-brick-num.alert{color:#FFD7CE}
+.spl-portal-m .m-brick-num.date{font-size:14px;line-height:26px}
+.spl-portal-m .m-brick-name{margin-top:1px;font-size:10.5px;color:rgba(255,255,255,.8);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------------- 列表行右元信息/小标签/SLA ---------------- */
+.spl-portal-m .m-row-meta{flex:none;font-size:11px;color:var(--t3);white-space:nowrap}
+.spl-portal-m .m-tag-mini{flex:none;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;
+  background:var(--brand-50);color:var(--brand-600)}
+.spl-portal-m .m-tag-mini.is-done{background:#F2F3F5;color:var(--t3)}
+.spl-portal-m .m-sla{font-weight:600;color:var(--warning-600)}
+.spl-portal-m .m-sla.is-due{color:var(--danger-600)}
+
+/* ---------------- 快捷发起磁贴 ---------------- */
+.spl-portal-m .m-qs-card{background:#fff;border:1px solid rgba(214,226,242,.75);border-radius:18px;
+  box-shadow:var(--sh-card);padding:12px 14px}
+.spl-portal-m .m-qs-group-name{margin:10px 0 8px;font-size:12px;font-weight:600;color:var(--t3)}
+.spl-portal-m .m-qs-group:first-child .m-qs-group-name{margin-top:2px}
+.spl-portal-m .m-qs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.spl-portal-m .m-qtile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 4px 9px;
+  background:var(--brand-50);border-radius:12px;cursor:pointer;transition:transform .12s}
+.spl-portal-m .m-qtile:active{transform:scale(.96);background:var(--brand-100)}
+.spl-portal-m .m-qt-ico{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;
+  color:var(--brand-600)}
+.spl-portal-m .m-qt-ico .hi{width:18px;height:18px}
+.spl-portal-m .m-qt-name{font-size:12px;color:var(--t1);max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spl-portal-m .m-qs-empty{padding:26px 0;text-align:center;color:var(--t3);font-size:13px}
+
+/* ---------------- AI 悬浮钮（移动圆形，实底无动画） ---------------- */
+.spl-portal-m .ai-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
+  width:52px;height:52px;border-radius:50%;background:var(--brand-500);cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(43,74,156,.55)}
+.spl-portal-m .ai-fab:active{background:var(--brand-600)}
+.spl-portal-m .ai-fab .fab-label{display:none}
+.spl-portal-m .ai-fab .ai-orb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+.spl-portal-m .ai-fab .ai-orb .hi{width:26px;height:26px;color:#fff}
+
+.spl-portal-m .m-foot{text-align:center;color:var(--t4);font-size:11px;padding:20px 0 26px}
+
+/* ---------------- 绩效化（待办胶囊/绩效标签/我的绩效卡） ---------------- */
+/*小节标题红色数量胶囊：流程＋绩效合计，尺规同 PC 待办卡头胶囊*/
+.spl-portal-m .m-sec-cnt{flex:none;height:20px;min-width:20px;padding:0 6px;border-radius:999px;
+  background:var(--danger);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;
+  font-family:var(--font-num);font-variant-numeric:tabular-nums}
+/*绩效小节图标块：换紫底，与待办蓝图标区分来源*/
+.spl-portal-m .m-sec-ico-perf{background:var(--perf-bg);color:var(--perf-600)}
+/*行内“绩效”小标签：紫底紫字（el-tag plain 覆盖），与流程行纯文本标题区分*/
+.spl-portal-m .m-perf-tag{flex:none;margin-right:5px;background:var(--perf-bg);
+  border-color:var(--perf-bg);color:var(--perf-600)}
+/*我的绩效卡行：尺规同待办行；无结果入口的行不可点（不出按压反馈/箭头）*/
+.spl-portal-m .m-perf-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 0;
+  border-bottom:1px solid var(--line-2)}
+.spl-portal-m .m-perf-row:last-child{border-bottom:0}
+.spl-portal-m .m-perf-row.is-clickable{cursor:pointer}
+.spl-portal-m .m-perf-row.is-clickable:active{background:var(--brand-50)}
+.spl-portal-m .m-perf-state{flex:none;margin-left:6px}
+/*“考核结果”入口：品牌紫文字钮，触屏点域不小于 32px 高*/
+.spl-portal-m .m-perf-btn{flex:none;height:32px;padding:0 12px;border-radius:999px;display:inline-flex;
+  align-items:center;font-size:12.5px;font-weight:600;color:#fff;background:var(--perf);
+  white-space:nowrap}
+.spl-portal-m .m-perf-row.is-clickable:active .m-perf-btn{background:var(--perf-600)}
+/*P6-9 点评面谈钮：描边变体，与实心“考核结果”主入口并排时分主次*/
+.spl-portal-m .m-perf-btn-ghost{background:#fff;color:var(--perf-600);
+  border:1px solid var(--perf);padding:0 11px}
+.spl-portal-m .m-perf-btn-ghost:active{background:var(--perf-bg)}
+.spl-portal-m .m-perf-more-tip{padding:10px 0 8px;font-size:12px;color:var(--t3)}

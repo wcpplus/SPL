@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 控制台：INFO 级，看流程与进度（阈值过滤器压住 DEBUG） -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>INFO</level>
+        </filter>
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %logger{18} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <!-- 文件：DEBUG 级全量（含 mvn/npm 输出），失败排查用，落在运行目录 spl-deploy.log -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>spl-deploy.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{24} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <logger name="org.farm2.deploy" level="DEBUG"/>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-search</artifactId>
+    <version>1.0.0</version>
+    <!--
+        全文检索子系统（原 farm2-search-api / farm2-search-lucene / farm2-search-es 三模块合并）。
+        包结构保持原样：
+          org.farm2.search.api     检索引擎抽象层：索引、查询、混合搜索、高亮的接口与 POJO
+                                   （刻意不 import 任何检索库与 farm2-* 业务类，保持纯净）
+          org.farm2.search.lucene  Lucene 实现（默认引擎）
+          org.farm2.search.es      Elasticsearch 实现（依据 ADR-0014，farm2.search.engine=es 条件装配）
+        引擎由 farm2.search.engine 运行期配置选择（lucene/es），两实现始终同包部署。
+        ES 向量维度通过 VectorDimensionProvider SPI 与 farm2-ai 反向解耦。
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-auth</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-files</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+        </dependency>
+        <!-- Lucene 后端（原 farm2-search-lucene） -->
+        <dependency>
+            <groupId>org.apache.lucene</groupId>
+            <artifactId>lucene-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.lucene</groupId>
+            <artifactId>lucene-analysis-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.lucene</groupId>
+            <artifactId>lucene-queryparser</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.lucene</groupId>
+            <artifactId>lucene-highlighter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianggujin</groupId>
+            <artifactId>IKAnalyzer-lucene</artifactId>
+        </dependency>
+        <!-- Elasticsearch 后端（原 farm2-search-es），版本由父 POM dependencyManagement 统一管理 -->
+        <dependency>
+            <groupId>co.elastic.clients</groupId>
+            <artifactId>elasticsearch-java</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.elasticsearch.client</groupId>
+            <artifactId>elasticsearch-rest-client</artifactId>
+        </dependency>
+        <!-- JacksonJsonpMapper 需要；版本由 spring-boot-starter-parent 管理 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

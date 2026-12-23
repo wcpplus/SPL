@@ -1,0 +1,132 @@
+/* 门户列表弹窗（el-dialog 经 teleport 到 body，样式不能挂 .spl-portal 作用域） */
+.spl-portal-dialog {
+  --pd-brand: #4d70ce;
+  --pd-brand-light: #e2ebf8;
+  --pd-t1: #25396f;
+  --pd-t2: #606266;
+  --pd-t3: #909399;
+  --pd-line: #eef2f7;
+}
+.spl-portal-dialog .el-dialog {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  box-shadow: 0 30px 80px -24px rgba(31, 58, 104, 0.45);
+}
+/* 顶部圆角需要内容裁切，用内层包裹角（el-dialog 自身 overflow visible 以露出外圈） */
+.spl-portal-dialog .el-dialog__header { display: none; }
+.spl-portal-dialog .el-dialog__body { padding: 0; }
+
+.pdl-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--pd-line);
+}
+.pdl-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--pd-brand-light);
+  color: var(--pd-brand);
+  flex: none;
+}
+.pdl-ico .hi { width: 20px; height: 20px; }
+.pdl-titles { flex: none; }
+.pdl-title { font-size: 16px; font-weight: 700; color: var(--pd-t1); line-height: 22px; }
+.pdl-sub { font-size: 12px; color: var(--pd-t3); margin-top: 2px; }
+.pdl-filters { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.pdl-filters .el-input { width: 180px; }
+
+.pdl-body { padding: 6px 22px 12px; min-height: 220px; max-height: 62vh; overflow-y: auto; }
+.pdl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--pd-line);
+}
+.pdl-foot-right { display: flex; gap: 10px; margin-left: auto; }
+.pdl-foot-right .el-button { height: 36px; padding: 0 18px; font-weight: 600; }
+.pdl-pager { flex: none; transform: scale(0.92); transform-origin: left center; }
+.pdl-pager .el-pagination__total { font-size: 12px; margin-right: 6px; }
+.pdl-pager .btn-prev, .pdl-pager .btn-next, .pdl-pager .el-pager li { min-width: 26px; height: 26px; }
+
+/* 门户风列表行 */
+.pl-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--pd-line);
+  border-radius: 12px;
+  transition: background 0.15s;
+}
+.pl-row:last-child { border-bottom: 0; }
+.pl-row:hover { background: #f6faff; }
+.pl-main { flex: 1; min-width: 0; }
+.pl-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pd-t1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-sub { font-size: 12px; color: var(--pd-t3); margin-top: 2px; display: flex; gap: 10px; flex-wrap: wrap; }
+.pl-actions { flex: none; display: flex; gap: 6px; }
+.pl-tag {
+  height: 22px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pl-tag-blue { background: #e2ebf8; color: #3459bc; }
+.pl-tag-green { background: #eaf8f1; color: #3ea571; }
+.pl-tag-orange { background: #fdf6ec; color: #c0842a; }
+.pl-tag-gray { background: #f2f3f5; color: #7180a0; }
+.pl-tag-red { background: #fdeeea; color: #d5543f; }
+
+.pl-empty { padding: 50px 0; text-align: center; color: var(--pd-t3); font-size: 13px; }
+
+/* ---------------- 窄屏适配（移动专项：仅 ≤640px 追加，PC 零影响） ---------------- */
+@media (max-width: 640px) {
+  /* 宽度已由 portal_list_dialog 默认 min(1080px, calc(100vw-24px)) 原生自适应，此处仅收上边距与布局 */
+  .spl-portal-dialog .el-dialog { margin-top: 4vh !important; }
+  .pdl-head { flex-wrap: wrap; gap: 10px; padding: 14px 14px 10px; }
+  /* 窄屏去掉头部左侧装饰图标与副标题说明，标题顶左（用户走查拍板） */
+  .pdl-ico { display: none; }
+  .pdl-sub { display: none; }
+  .pdl-titles { flex: 1 1 auto; min-width: 0; }
+  .pdl-title { font-size: 15px; }
+  /* 筛选区独占一行，搜索框拉满 */
+  .pdl-filters { margin-left: 0; width: 100%; }
+  .pdl-filters .el-input { width: 100%; }
+  /* 窄屏弹窗不限高不内滚（用户走查拍板）：内容自然撑开随页面整条滚动，避免滚动条套滚动条 */
+  .pdl-body { padding: 4px 12px 10px; min-height: 160px; max-height: none; overflow-y: visible; }
+  /* 列表行窄屏纵排：主体 / 状态标签 / 操作按钮各占一行（操作右齐），触控行高 ≥44px */
+  .pl-row { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 6px; min-height: 44px; }
+  .pl-main { width: 100%; }
+  .pl-actions { margin-left: 0; align-self: flex-end; }
+  .pl-actions .el-button { min-height: 32px; }
+  /* 底部翻页与按钮分两行，避免 375px 宽度挤压 */
+  .pdl-foot { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px 14px; }
+  .pdl-pager { align-self: center; transform: none; }
+  .pdl-foot-right { margin-left: 0; display: block; }
+  /* 窄屏隐藏“进入管理控制台”类按钮（后台不移动化，移动不给入口）；关闭按钮拉满 100% 宽 */
+  .pdl-console-btn { display: none; }
+  .pdl-foot-right .el-button { width: 100%; margin: 0; }
+  /* 用户详情窗（user_detail_win）：宽度已 min() 自适应，窄屏仅收上边距；
+     内部五页签布局的深度移动适配不在本批 */
+  .user-detail-win { margin-top: 3vh !important; }
+}

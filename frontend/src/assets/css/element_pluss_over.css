@@ -1,0 +1,60 @@
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #cccccc inset;
+}
+.el-textarea__inner.is-focus {
+  box-shadow: 0 0 0 1px #cccccc inset;
+}
+
+/* el-tooltip dark 效果 → 项目浅色风格（与 .el-popper.is-skc 对齐）
+   选择器用 body 前缀提到 (0,3,0)，压过 Element Plus 自己的 .el-popper.is-dark (0,2,0)
+   覆盖范围：所有 effect="dark" 的 el-tooltip（含 el-table show-overflow-tooltip）
+   不影响：effect="light" / effect="skc" / el-select / el-dropdown / el-message-box 等其他 popper（无 is-dark 类） */
+body .el-popper.is-dark,
+body .el-tooltip__popper.is-dark {
+  --el-tooltip-dark-background-color: #ffffff !important;
+  --el-tooltip-dark-text-color: #25396f !important;
+  background: #ffffff !important;
+  background-color: rgb(236,245,255) !important;
+  background-image: none !important;
+  color: #25396f !important;
+  border: 1px solid rgb(236,245,255) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+  line-height: 1.5 !important;
+}
+body .el-popper.is-dark > .el-popper__arrow::before,
+body .el-tooltip__popper.is-dark > .el-popper__arrow::before {
+  background: #ffffff !important;
+  background-color: rgb(236,245,255) !important;
+  border-color: rgb(236,245,255) !important;
+}
+
+/* tooltip 弹层统一限宽（icon 说明气泡）。
+   EP 内置 .el-tooltip{white-space:nowrap} 强制单行——这里放开换行，
+   长说明自动折行；窄屏留 16px 边距。
+   ⚠️ 必须带 .el-popper 前缀，把作用域白名单锚定在"浮层"：携带 .el-tooltip 类的
+   不止浮层——el-table show-overflow-tooltip 的单元格 div（class="cell el-tooltip"）
+   同样带类，但它不是浮层、没有 .el-popper。裸 .el-tooltip 规则权重 (0,4,0) 会压过
+   EP 自带的 .el-table .cell.el-tooltip 权重 (0,3,0)，致全项目表格省略列集体折行、
+   省略号失效（2026-11-27 流程定义页备注列实测，波及 65 个文件 149 处）。
+   ⚠️ EP 2.14 起 el-select/el-dropdown/el-date-picker 的浮层根节点同样携带
+   .el-tooltip 类（内部经 ElTooltip 实现），不能裸用 .el-tooltip 钳宽——
+   曾把所有 select 下拉面板误钳到 500px，控件更宽时内层 min-width 溢出面板，
+   表现为 hover 高亮右侧贴边/超界（2026-11-04 实测定位）。必须逐一排除： */
+.el-popper.el-tooltip:not(.el-select__popper):not(.el-dropdown__popper):not(.el-picker__popper) {
+  max-width: min(500px, calc(100vw - 32px));
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* P7-2 智能点评进度浮窗：el-popover teleport 到 body，scoped 样式够不着，必须全局。
+   窄屏（同绩效弹窗 639px 断点）收窄到留 16px 边距，覆盖 EP width prop 的内联宽度需 !important。 */
+.perf-ai-interview-popper {
+  max-width: calc(100vw - 32px);
+}
+@media (max-width: 639px) {
+  .perf-ai-interview-popper {
+    width: min(390px, calc(100vw - 32px)) !important;
+  }
+}

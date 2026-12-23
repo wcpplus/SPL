@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+.vscode
+
+/cypress/videos/
+/cypress/screenshots/
+
+# Editor directories and files
+.vscode/*
+.qoder/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+# Claude Code 本机配置（权限授权记录等，不随仓库共享）
+.claude/
+
+# Playwright 本地产物（config 在 e2e/ 下，从 frontend/ 运行时产物落本目录）
+test-results/
+playwright-report/
+
+# 有头走查脚本截图（本机产物不入库；e2e 目录历史无已跟踪 png，已跟踪文件不受此规则影响）
+e2e/*.png

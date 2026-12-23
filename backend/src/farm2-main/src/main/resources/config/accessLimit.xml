@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<access-limit-config>
+    <!-- 全局配置 -->
+    <global>
+        <!-- 是否启用限流（总开关） true|false-->
+        <enabled>false</enabled>
+        <!-- 限流策略：TOKEN_BUCKET(令牌桶) | SLIDING_WINDOW(滑动窗口) -->
+        <strategy>TOKEN_BUCKET</strategy>
+        <!-- 令牌桶补充速率（每秒补充的令牌数，默认1.0） -->
+        <token-bucket-refill-rate>1.0</token-bucket-refill-rate>
+        <!-- 滑动窗口大小（秒，默认60秒） -->
+        <sliding-window-size>60</sliding-window-size>
+        <!-- 是否按用户限流（true:登录用户按用户限流，未登录按IP限流 | false:全部按IP限流） -->
+        <limit-by-user>true</limit-by-user>
+        <!-- 豁免用户登录名列表（多个用户名用逗号分隔） -->
+        <exempt-users>sysadmin</exempt-users>
+    </global>
+    <!-- 限流规则配置 -->
+    <rules>
+        <!-- AI应用运行限流配置（用户和IP共用） -->
+        <rule scene="ai_run">
+            <description>AI应用运行限流（基于用户和IP，共用同一套限流规则）</description>
+            <!-- 每小时最多访问5次 -->
+            <limit window="hour" max="10"/>
+            <!-- 每分钟最多访问3次 -->
+            <limit window="minute" max="3"/>
+        </rule>
+        <!-- F6-2 绩效数据开放接口推送限流（A7：总开关 enabled=false 期不生效，对接时运维拨开） -->
+        <rule scene="perf_push">
+            <description>绩效数据推送限流（按接口账号，每分钟 60 批）</description>
+            <limit window="minute" max="60"/>
+        </rule>
+        <!-- 其他配置（示例，已注释） -->
+        <!--
+        <rule scene="key">
+            <description>描述</description>
+            <limit window="minute" max="5"/>
+            <limit window="hour" max="20"/>
+        </rule>
+        -->
+    </rules>
+</access-limit-config>

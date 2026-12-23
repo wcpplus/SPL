@@ -1,0 +1,48 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "normalizer": {
+        "lowercase_normalizer": {
+          "type": "custom",
+          "filter": ["lowercase"]
+        }
+      },
+      "analyzer": {
+        "ik_max_word": { "type": "ik_max_word" },
+        "ik_smart": { "type": "ik_smart" }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id":        { "type": "keyword" },
+      "model":     { "type": "keyword" },
+      "appId":     { "type": "keyword" },
+      "fileId":    { "type": "keyword" },
+      "etime":     { "type": "keyword" },
+      "embedding_index": { "type": "integer" },
+      "embedding_size":  { "type": "integer" },
+
+      "typeIds":   { "type": "keyword" },
+      "tagKeys":   { "type": "keyword", "normalizer": "lowercase_normalizer" },
+
+      "title":     { "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart",
+                     "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } } },
+      "text":      { "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart" },
+      "tagTitles": { "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart",
+                     "fields": { "keyword": { "type": "keyword", "ignore_above": 1024 } } },
+      "typeTitles":{ "type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart",
+                     "fields": { "keyword": { "type": "keyword", "ignore_above": 1024 } } },
+
+      "embedding_vector": {
+        "type": "dense_vector",
+        "dims": __VECTOR_DIMS__,
+        "index": true,
+        "similarity": "l2_norm"
+      }
+    }
+  }
+}

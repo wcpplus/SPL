@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>war</packaging>
+    <artifactId>farm2-main</artifactId>
+    <version>1.0.0</version>
+    <dependencies>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-service</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-ai</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!--
+          farm2-search（原 search-api/lucene/es 三模块合并）：两个检索后端实现都在 classpath 上，
+          由 application.properties 的 farm2.search.engine=lucene|es 在启动期通过
+          @ConditionalOnProperty 互斥装配（默认 lucene）。切换/回滚只需改配置重启，业务代码零改动。
+          - org.farm2.search.lucene.*：Lucene 实现
+          - org.farm2.search.es.*：Elasticsearch 实现（依据 ADR-0014）
+        -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-search</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!--
+          farm2-external：外部系统对接模块（企业微信/钉钉/飞书等）。
+          详细设计见 项目文档\06-需求文档\conception\企业微信集成-设计构想.md v0.4.1。
+          当前仅完成 POJO/Mapper/Dao（第 ② 步），Service/Controller 在后续步骤补全；
+          此处先装配到 farm2-main，使 @Mapper/@Repository 在 Spring 启动时被注册为 bean，
+          避免 Service 阶段出现 "bean not found" 类型的隐性故障。
+        -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-external</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!--
+          farm2-openplatform：开放平台接入层（钉钉/企业微信统一口径）。
+          只依赖 farm2-base，不含业务表与业务落库；装配到 farm2-main 使其渠道实现与定时拉取器
+          在 Spring 启动时被注册为 bean（模块默认关闭，未启用时不发起任何外部调用）。
+        -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-openplatform</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

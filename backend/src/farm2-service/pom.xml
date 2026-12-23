@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-service</artifactId>
+    <version>1.0.0</version>
+    <dependencies>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- farm2-ai（原 ai-flow+llm 合并）：实现 AiNoteFace/KnowAiContentFace 向 AI 运行器供给笔记与知识正文素材；
+             LLM 客户端（LlmClientServiceInter 等）亦由该模块提供 -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-ai</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!--
+          farm2-search（原 search-api/lucene/es 三模块合并）：
+          检索抽象接口（SearchEngineManager / QueryClause 族）在 org.farm2.search.api 包，业务只依赖此接口编程；
+          业务返回壳 DocumentResult / IndexInfoDto 在 org.farm2.search.lucene 包，是 SearchResponse 的适配壳，
+          引擎实现无关（Lucene/ES 均返回 SearchResponse）。
+        -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-search</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-auth</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-files</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-wdap</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-know</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-social</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- farm2-demo：单表维护规范验证样例模块（列表型 DemoTask + 树形 DemoType） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-demo</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- farm2-hr：HR 岗位职级主数据模块（序列/职等/职级/职务/岗位/任职/汇报关系/岗位默认角色） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-form</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- farm2-flow：工作流引擎（流程定义/版本/节点参数/运行时） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-flow</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-hr</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- farm2-perf：绩效模块（目标与指标域/考核/结果域，第二期核心） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-perf</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-collections</groupId>
+            <artifactId>commons-collections</artifactId>
+            <version>3.2.2</version>
+        </dependency>
+        <!-- Apache POI for Word document processing -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+        </dependency>
+        <!-- 测试：JUnit5/Mockito/Spring Test（B.1 起 farm2-service 新增单元测试） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

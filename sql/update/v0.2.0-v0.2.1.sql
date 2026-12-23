@@ -1,0 +1,1 @@
+INSERT INTO `alone_app_version` VALUES ('v0.2.1',  now(), 'USERNAME');

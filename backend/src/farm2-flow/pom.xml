@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/xsd/maven-4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-flow</artifactId>
+    <version>1.0.0</version>
+    <dependencies>
+        <!-- 工作流引擎：定义/版本/节点参数/运行时；farm2-hr 反向依赖本模块实现二级 SPI（本模块对 hr 零依赖） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-auth</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-form</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 附件元数据：办理窗回显节点表单附件字段（files 仅依赖 base，无环） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-files</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- Aviator 表达式引擎：流程连线条件求值（沙箱化，版本由父 POM 锁定 5.4.3） -->
+        <dependency>
+            <groupId>com.googlecode.aviator</groupId>
+            <artifactId>aviator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-external</artifactId>
+    <version>1.0.0</version>
+    <dependencies>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- farm2-tools 已并入 farm2-base：DataQuery / FarmUUID / FarmDbFields / I18n 等工具类经 farm2-base 获得 -->
+        <!--
+          farm2-auth（已合并原 farm2-local-user）：依赖 LocalOrgServiceInter 写 LOCAL_ORG
+          （跨模块 Service 调用，保持分层正确：farm2-external Service 调 auth 模块 Service，不直接跨层调 Dao）。
+          不依赖 farm2-service 是为了避免拖累 farm2-main 启动体积。
+        -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-auth</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

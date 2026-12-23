@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-hr</artifactId>
+    <version>1.0.0</version>
+    <dependencies>
+        <!-- HR 岗位职级主数据模块：farm2-base 带入基础框架；farm2-auth 提供角色/用户/机构服务（默认角色补齐写 userrole） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-auth</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 档案附件：复用文件注册/注销服务（farm2-files 仅依赖 farm2-base，无依赖环） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-files</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 通用表单引擎：档案模板定义层已提取，按 KEY 绑定使用 -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-form</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- Excel 导入导出：员工名册导出/导入（farm2-report 仅依赖 farm2-base，无环） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-report</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 工作流 HR 能力 SPI：实现 FlowAssigneeFace（flow 不反向依赖 hr，无环） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-flow</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 开放平台接入层 SPI：HrOpenApiDataHandle 消费钉钉/企微机构、人员、打卡数据（openplatform 只依赖 base，无环） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-openplatform</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-ai</artifactId>
+    <version>1.0.0</version>
+    <!--
+      AI 基础模块（原 farm2-ai-flow 与 farm2-llm 合并）。包结构保持原样：
+        org.farm2.aiflow   智能体工作流引擎：应用、组件、分块流、运行器及对话 Web API
+        org.farm2.llm      大语言模型客户端管理：配置、测试与对外调用接入
+        com.farm2.llm      各厂商 LLM 客户端实现
+      仅依赖 base/auth/files/search 等低层模块；知识/附件/笔记等业务数据一律经
+      org.farm2.aiflow.app.face 下的依赖倒置接口获取，由 farm2-know / farm2-wdap /
+      farm2-service 实现，本模块不依赖任何业务模块。
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 原 farm2-llm 依赖：LLM 客户端配置/测试控制器用到用户与权限上下文 -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-auth</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- 原 farm2-llm 依赖：LLM 输入输出文件注册 -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-files</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!--
+          检索子系统（原 farm2-search-api 合并其中）：实现其 VectorDimensionProvider SPI
+          （ChunkVectorDimensionProvider），为 ES RAG 索引提供向量维度。
+        -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-search</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- aviator 表达式引擎（流程图条件求值 FlowGraphUtils 使用，原经 farm2-point 传递，积分模块裁剪后显式声明） -->
+        <dependency>
+            <groupId>com.googlecode.aviator</groupId>
+            <artifactId>aviator</artifactId>
+        </dependency>
+        <!-- Dify 节点使用 OkHttp 做 HTTP + SSE，版本走父 POM dependencyManagement 锁定 -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+        </dependency>
+        <!--
+          LangChain4j：Agent 节点（APPCOM-AGENT-TALK）的流式工具调用循环专用。
+          仅在本模块的 org.farm2.aiflow.app.agent 包内使用，存量组件与手搓客户端不接触。
+          版本统一走父 POM dependencyManagement 锁定。
+        -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-open-ai</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-ollama</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-community-dashscope</artifactId>
+        </dependency>
+        <!-- 以下两项为原 farm2-llm 合并带入：厂商 LLM 客户端 SDK -->
+        <dependency>
+            <groupId>com.github.plexpt</groupId>
+            <artifactId>chatgpt</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>dashscope-sdk-java</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-simple</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

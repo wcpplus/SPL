@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-deploy</artifactId>
+    <version>1.0.0</version>
+    <description>
+        SPL 发布打包工具（开发环境命令行使用，不参与运行时）。
+        通过 org.farm2.deploy.Main 主函数启动，交互式引导输入原部署包/新版本号等参数，
+        将前后端源码构建并组装为新版本部署包（webs/+sql/+docs/ 结构，口径沿用 skc AutoDeploy）。
+        零 farm2 业务依赖，任何运行时模块禁止依赖本模块。
+    </description>
+    <dependencies>
+        <!-- index.html 运行属性迁移（Jsoup 解析） -->
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+        </dependency>
+        <!-- 日志：独立 CLI 工具，未引入 spring-boot-starter，显式锁定与 Spring Boot 3.4.x 同代版本 -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.16</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.5.18</version>
+        </dependency>
+        <!-- 与 classic 严格同版：test 依赖链会带入低版 core，版本错位会导致 pattern 转换器注册失败（%PARSER_ERROR） -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-core</artifactId>
+            <version>1.5.18</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,22 @@
+# 通用忽略规则（子目录各自的 .gitignore 处理 Java/Node 细节）
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/   # 后端不应包含 IDE 配置；前端 .vscode/ 保留由 frontend/.gitignore 控制
+*.iml
+.settings/
+target/
+.classpath
+.project
+
+# collision-test 运行产物（登录 JWT、临时响应文件，勿提交）
+backend/collision-test/jwt.txt
+backend/collision-test/work/
+
+# farm2-deploy 运行产物（上次参数记忆、日志，勿提交）
+.spl-deploy-last.properties
+spl-deploy.log
+
+# 视频工程与素材（二进制大文件，勿提交）
+video/

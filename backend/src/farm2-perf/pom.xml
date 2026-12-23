@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.farm2</groupId>
+        <artifactId>farm2</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>org.farm2</groupId>
+    <artifactId>farm2-perf</artifactId>
+    <version>1.0.0</version>
+    <dependencies>
+        <!-- 绩效模块（Smart Performance Loop 核心域，第二期）：目标与指标域/考核/结果域
+             依赖最小化（P1 拍板 R8=base+auth+hr；form/flow/files 后续批次用到再追加） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-base</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-auth</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-hr</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- F3-3 评分附件：复用文件上传/注册/注销与引用计数（farm2-files 仅依赖 farm2-base，无依赖环） -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-files</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- F6-2 Excel 模板/导入/错误回执：farm2-report 仅依赖 farm2-base，无依赖环 -->
+        <dependency>
+            <groupId>org.farm2</groupId>
+            <artifactId>farm2-report</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- P3 公式引擎：Aviator 沙箱（版本由父 POM dependencyManagement 锁定 5.4.3；
+             绩效模块显式声明，不引 farm2-flow） -->
+        <dependency>
+            <groupId>com.googlecode.aviator</groupId>
+            <artifactId>aviator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- P5-R3a Failsafe 真库 IT：纯 JDBC 连开发库验证约束/对撞，仅 perf-it profile 下需要 -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!--
+      P5-R3a 真库集成测试 profile（D8）：
+      mvn test                 只跑 *Test 单测（surefire 默认不匹配 *IT，IT 永不混入日常构建）
+      mvn verify -Pperf-it     额外跑 org.farm2.perf.it 下 *IT 真库对撞（连 3306 spl_trunk，可被系统属性覆盖）
+      连不上库或版本 SQL 未执行时 IT 假设性跳过（assumeTrue）并打印手册提示，不制造假红。
+    -->
+    <profiles>
+        <profile>
+            <id>perf-it</id>
+            <properties>
+                <perf.it.url>jdbc:mysql://localhost:3306/spl_trunk?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true</perf.it.url>
+                <perf.it.user>root</perf.it.user>
+                <perf.it.password>root</perf.it.password>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <version>3.5.2</version>
+                        <configuration>
+                            <includes>
+                                <include>**/*IT.java</include>
+                            </includes>
+                            <systemPropertyVariables>
+                                <perf.it.url>${perf.it.url}</perf.it.url>
+                                <perf.it.user>${perf.it.user}</perf.it.user>
+                                <perf.it.password>${perf.it.password}</perf.it.password>
+                            </systemPropertyVariables>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>integration-test</goal>
+                                    <goal>verify</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

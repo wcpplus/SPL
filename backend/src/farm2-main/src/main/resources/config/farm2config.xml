@@ -1,0 +1,521 @@
+﻿<?xml version="1.0"  encoding="utf-8" standalone="yes" ?>
+<conf>
+    <!--vtype:boolean|string|number|text|enum|filesize|list|image; enum 时用 <options><option value="" label=""/></options> 定义可选项; filesize 为文件大小(数值+单位,保存为字节); list 为逗号分隔列表(标签输入,保存为逗号字符串); image 为图片(参数管理页上传,保存为附件ID,NONE表示未设置);   userable:true|false;是否角色自定义    scope="frontend"前台展示 -->
+    <group key="safe" name="安全">
+        <parameter name="系统默认密码" key="farm2.config.password.default" version="0.0.1" vtype="string"
+                   userable="false">
+            <val>111111</val>
+            <describe>参数描述</describe>
+        </parameter>
+        <parameter name="强制密码修改策略" key="farm2.config.password.change.period" version="1.0.9" vtype="number"
+                   userable="false">
+            <val>-1</val>
+            <describe>
+                -1表示不强制修改，0表示仅强制修改默认密码，正整数表示强制修改默认密码同时强制周期修改（单位天），如30表示“30天”
+            </describe>
+        </parameter>
+        <parameter name="api接口密钥" key="farm2.config.safe.restful.api.secret" version="1.0.8" vtype="string"
+                   userable="false">
+            <val>019a95d130a17c68a159fc5fbb20261b</val>
+            <describe>参数描述</describe>
+        </parameter>
+        <parameter name="图形验证码" key="farm2.config.imgcode.limit" version="0.0.1" vtype="number" userable="false">
+            <val>5</val>
+            <describe>当用户密码验证失败几次后出现验证码0为总是出现验证码，-1为不出现验证码，1为失败一次后出现验证码
+            </describe>
+        </parameter>
+        <parameter name="验证失败锁定登录名" key="farm2.config.login.lock" version="0.0.1" vtype="number"
+                   userable="false">
+            <val>10</val>
+            <describe>当用户密码验证失败几次后锁定账户</describe>
+        </parameter>
+        <parameter name="是否允许不安全HTTPS连接" key="farm2.config.ssl.insecure.allow" version="1.0.0" vtype="boolean"
+                   userable="false">
+            <val>false</val>
+            <describe>是否允许跳过SSL证书验证（仅用于内部可信网络，开启后存在中间人攻击风险）</describe>
+        </parameter>
+        <parameter name="跳过SSL验证的域名白名单" key="farm2.config.ssl.skip.domains" version="1.4.0" vtype="list"
+                   userable="false">
+            <val>NONE</val>
+            <describe>
+                允许跳过SSL证书验证的域名列表，多个用逗号分隔，如：internal.company.com,local.server。NONE表示无白名单
+            </describe>
+        </parameter>
+        <parameter
+                name="开放API分类接口" key="farm2.config.openapi.type.able" version="1.0.0" vtype="boolean"
+                userable="false" scope="frontend">
+            <val>false</val>
+            <describe>
+                是否允许外部接口用户通过开放API(/api/v1/type)创建、修改、删除知识分类。关闭后分类写接口将被拒绝，查询接口不受影响。
+            </describe>
+        </parameter>
+        <parameter
+                name="开放API标签接口" key="farm2.config.openapi.tag.able" version="1.0.0" vtype="boolean"
+                userable="false" scope="frontend">
+            <val>false</val>
+            <describe>
+                是否允许外部接口用户通过开放API(/api/v1/tag、/api/v1/category)创建、修改、删除标签与标签类别。关闭后标签写接口将被拒绝，查询接口不受影响。
+            </describe>
+        </parameter>
+    </group>
+    <group key="file" name="附件">
+        <parameter name="附件存放目录" key="farm2.config.file.dir" version="0.0.1" vtype="string" userable="false">
+            <val>DEFAULT:AUTO</val>
+            <describe>
+                设置附件存放目录，格式KEY:dirpath,格式KEY:dirpath,第一组为读写目录，其他组为只读目录（多组目录时必须保留DEFAULT目录）
+            </describe>
+        </parameter>
+        <parameter name="附件扩展目录" key="farm2.config.file.ex.dir" version="0.0.1" vtype="string" userable="false">
+            <val>DEFAULT:AUTO</val>
+            <describe>
+                设置附件扩展目录，存放预览文件缩略图等，格式KEY:dirpath,格式KEY:dirpath,第一组为读写目录，其他组为只读目录
+            </describe>
+        </parameter>
+        <parameter name="导出文件临时目录" key="farm2.config.file.export.dir" version="0.0.1" vtype="string"
+                   userable="false">
+            <val>AUTO</val>
+            <describe>设置导出文件临时目录</describe>
+        </parameter>
+        <parameter name="允许上传的附件大小" key="farm2.config.file.length.max" version="1.4.0" vtype="filesize"
+                   userable="false" scope="frontend">
+            <val>501048576</val>
+            <describe>允许上传的附件大小，按数值+单位设置，保存为字节（b，1M=1048576）</describe>
+        </parameter>
+        <parameter name="允许上传的图片大小" key="farm2.config.img.length.max" version="1.4.0" vtype="filesize"
+                   userable="false" scope="frontend">
+            <val>10485760</val>
+            <describe>允许上传的图片大小，按数值+单位设置，保存为字节（b，1M=1048576）</describe>
+        </parameter>
+        <parameter name="允许上传的媒体大小" key="farm2.config.media.length.max" version="1.4.0" vtype="filesize"
+                   userable="false" scope="frontend">
+            <val>524288000</val>
+            <describe>允许上传的媒体(音视频)大小，按数值+单位设置，保存为字节（b，1M=1048576）</describe>
+        </parameter>
+        <parameter name="允许上传的附件类型" key="farm2.config.file.exnames" version="1.4.0" vtype="list"
+                   userable="false" scope="frontend">
+            <val>png,jpg,jpeg,zip,doc,docx,xls,xlsx,pdf,ppt,pptx,web,rar,txt,flv,mp3,mp4,dcr,gif,ico,ofd,md</val>
+            <describe>允许上传的附件扩展名，多个用逗号分隔（标签输入）；填 NONE 表示不允许任何扩展名</describe>
+        </parameter>
+        <parameter name="允许上传的图片类型" key="farm2.config.img.exnames" version="1.4.0" vtype="list"
+                   userable="false" scope="frontend">
+            <val>png,jpg,jpeg,gif</val>
+            <describe>允许上传的图片扩展名，多个用逗号分隔（标签输入）；填 NONE 表示不允许任何扩展名</describe>
+        </parameter>
+        <parameter name="允许上传的媒体类型" key="farm2.config.media.exnames" version="1.4.0" vtype="list"
+                   userable="false" scope="frontend">
+            <val>mp4,mp3</val>
+            <describe>允许上传的媒体(音视频)扩展名，多个用逗号分隔（标签输入）；填 NONE 表示不允许任何扩展名</describe>
+        </parameter>
+        <parameter name="浏览器图片缓存" key="farm2.config.img.browser.cache.able" version="0.0.1" vtype="boolean"
+                   userable="false">
+            <val>false</val>
+            <describe>是否开启浏览器缓存</describe>
+        </parameter>
+    </group>
+    <group key="lucene" name="全文检索">
+        <parameter name="索引文件存放目录" key="farm2.config.lucene.index.dir" version="0.0.1" vtype="string"
+                   userable="false">
+            <val>AUTO</val>
+            <describe>设置索引文件存放目录</describe>
+        </parameter>
+        <parameter name="默认检索精度" key="farm2.config.lucene.search.accurate" version="1.4.0" vtype="enum"
+                   userable="false" scope="frontend">
+            <val>1</val>
+            <describe>知识检索默认检索精度：1=宽松（多词 OR，召回优先），2=精确（短语匹配）；旧值 0 等价于宽松</describe>
+            <options>
+                <option value="1" label="宽松（多词 OR，召回优先）"/>
+                <option value="2" label="精确（短语匹配）"/>
+            </options>
+        </parameter>
+        <parameter name="RAG索引存放目录" key="farm2.config.lucene.rag.dir" version="0.0.1" vtype="string"
+                   userable="false">
+            <val>AUTO</val>
+            <describe>设置向量索引存放目录</describe>
+        </parameter>
+
+        <parameter name="全文检索-标题权重" key="farm2.config.lucene.boost.title" version="1.3.3" vtype="number"
+                   userable="false">
+            <val>3</val>
+            <describe>主全文检索（前台检索）的标题权重，默认3；仅对主检索生效，RAG 向量检索固定权重不受此参数影响</describe>
+        </parameter>
+        <parameter name="全文检索-标签权重" key="farm2.config.lucene.boost.tag" version="1.3.3" vtype="number"
+                   userable="false">
+            <val>2</val>
+            <describe>主全文检索（前台检索）的标签权重，默认2；仅对主检索生效，RAG 向量检索固定权重不受此参数影响</describe>
+        </parameter>
+    </group>
+    <group key="es" name="Elasticsearch">
+        <parameter name="ES主机" key="farm2.config.es.host" version="1.4.0" vtype="string" userable="false">
+            <val>localhost</val>
+            <describe>Elasticsearch 主机地址。引擎切换开关 farm2.search.engine=es 在 application.properties 中设置
+            </describe>
+        </parameter>
+        <parameter name="ES端口" key="farm2.config.es.port" version="1.4.0" vtype="number" userable="false">
+            <val>9200</val>
+            <describe>Elasticsearch 端口</describe>
+        </parameter>
+        <parameter name="ES协议" key="farm2.config.es.scheme" version="1.4.0" vtype="enum" userable="false">
+            <val>http</val>
+            <describe>http 或 https。开发简单模式用 http（对应 xpack.security.enabled=false）；修改后需重启并重建 ES
+                客户端连接
+            </describe>
+            <options>
+                <option value="http" label="HTTP（开发简单模式）"/>
+                <option value="https" label="HTTPS"/>
+            </options>
+        </parameter>
+        <parameter name="ES用户名" key="farm2.config.es.username" version="1.4.0" vtype="string" userable="false">
+            <val></val>
+            <describe>basic auth 用户名，留空表示不启用账密（开发 HTTP 模式留空）</describe>
+        </parameter>
+        <parameter name="ES密码" key="farm2.config.es.password" version="1.4.0" vtype="string" userable="false">
+            <val></val>
+            <describe>basic auth 密码，配合 ES用户名 使用</describe>
+        </parameter>
+        <parameter name="ES主索引名" key="farm2.config.es.main.index" version="1.4.0" vtype="string" userable="false">
+            <val>skc-main</val>
+            <describe>主索引（知识/问答/课程/任务/附件）物理索引名</describe>
+        </parameter>
+        <parameter name="ES-RAG索引名" key="farm2.config.es.rag.index" version="1.4.0" vtype="string" userable="false">
+            <val>skc-rag</val>
+            <describe>RAG 索引（分块+向量）物理索引名</describe>
+        </parameter>
+        <parameter name="ES连接超时毫秒" key="farm2.config.es.connect.timeout" version="1.4.0" vtype="number"
+                   userable="false">
+            <val>3000</val>
+            <describe>连接 ES 的超时（毫秒）</describe>
+        </parameter>
+        <parameter name="ES读超时毫秒" key="farm2.config.es.socket.timeout" version="1.4.0" vtype="number"
+                   userable="false">
+            <val>60000</val>
+            <describe>读取 ES 响应的超时（毫秒），检索/批量写入大结果集时可调大</describe>
+        </parameter>
+        <parameter name="ES向量维度回退值" key="farm2.config.es.vector.dims" version="1.4.0" vtype="number"
+                   userable="false">
+            <val>1024</val>
+            <describe>RAG dense_vector 维度。优先由 ChunkVectorDimensionProvider 读取 AIFLOW_CHUNK_INFO.EMBSIZE
+                最大值；无数据时回退此值
+            </describe>
+        </parameter>
+    </group>
+    <group key="column" name="栏目展示">
+        <parameter name="资讯" key="farm2.config.column.head.show.infos" version="1.1.7" vtype="boolean"
+                   userable="true" scope="frontend">
+            <val>true</val>
+            <describe>是否启用资讯栏目</describe>
+        </parameter>
+        <parameter name="知识" key="farm2.config.column.head.show.know" version="1.2.2" vtype="boolean"
+                   userable="true" scope="frontend">
+            <val>true</val>
+            <describe>是否启用知识栏目</describe>
+        </parameter>
+    </group>
+    <group key="datasize" name="数据量">
+        <parameter name="知识分类数量" key="farm2.config.data.knowtype.size" version="0.2.1" vtype="number"
+                   userable="false">
+            <val>1000</val>
+            <describe>知识库中分类最大数量，建议1000</describe>
+        </parameter>
+        <parameter name="系统标签数量" key="farm2.config.data.tag.size" version="0.2.1" vtype="number" userable="false">
+            <val>1000</val>
+            <describe>知识库中标签最大数量，建议1000</describe>
+        </parameter>
+        <parameter name="事件日志主体保留多少天" key="farm2.config.data.log.event.size" version="0.9.0" vtype="number"
+                   userable="false">
+            <val>180</val>
+            <describe>事件日志主体（窄表）保留多少天，单位天，默认180</describe>
+</parameter>
+>
+        <parameter name="事件日志元数据保留多少天" key="farm2.config.data.log.meta.size" version="0.9.0" vtype="number"
+                   userable="false">
+            <val>30</val>
+            <describe>事件日志元数据（描述正文/参数JSON）保留多少天，单位天，默认30</describe>
+        </parameter
+>
+        <parameter name="是否自动删除临时文件" key="farm2.config.data.file.clear.auto" version="1.1.7" vtype="boolean"
+                   userable="false" scope="frontend">
+            <val>true</val>
+            <describe>每晚自动删除状态为临时的附件和附件的预览文件,【开启前强烈建议先备份数据库和附件文件】</describe>
+        </parameter>
+        <parameter name="临时附件保留天数" key="farm2.config.file.clear.days" version="v0.0.3" vtype="number"
+                   userable="false">
+            <val>7</val>
+            <describe>每晚自动清理临时附件时，只删除超过该天数的临时文件（删旧留新，给近期上传与办结释放的文件留缓冲窗口）；缺省或非正数按7天处理</describe>
+        </parameter>
+        <parameter name="引用知识ID进行AI问答加载字符数量" key="farm2.config.data.ai.know.content.max" version="1.4.1" vtype="number"
+                   userable="false" >
+            <val>16000</val>
+            <describe>引用知识ID进行AI问答时，后台最大加载知识字符数量</describe>
+        </parameter>
+    </group>
+    <group key="titles" name="系统标识符">
+        <parameter name="系统标题" key="farm2.config.sys.title.head" version="0.0.1" vtype="string"
+                   userable="false" scope="frontend">
+            <val>SPL绩效人资</val>
+            <describe>如：SPL智能人事</describe>
+        </parameter>
+        <parameter name="系统LOGO" key="farm2.config.sys.logo" version="1.4.0" vtype="image"
+                   userable="false" scope="frontend">
+            <val>NONE</val>
+            <describe>系统LOGO图片，在参数管理页上传，值保存为附件ID；为NONE时使用前端内置默认LOGO</describe>
+        </parameter>
+        <parameter name="浏览器页签图标" key="farm2.config.sys.favicon" version="1.4.0" vtype="image"
+                   userable="false" scope="frontend">
+            <val>NONE</val>
+            <describe>浏览器页签图标(favicon)，在参数管理页上传，值保存为附件ID，建议ico/png小图；为NONE时使用前端内置默认图标</describe>
+        </parameter>
+        <parameter name="登录页背景图" key="farm2.config.sys.login.bg" version="1.4.0" vtype="image"
+                   userable="false" scope="frontend">
+            <val>NONE</val>
+            <describe>PC端登录页整页背景图，在参数管理页上传，值保存为附件ID，建议横版大图；为NONE时使用前端内置默认背景</describe>
+        </parameter>
+        <parameter name="系统页脚" key="farm2.config.sys.title.foot" version="0.0.1" vtype="string" userable="false" scope="frontend">
+            <val>SPL智能绩效人资</val>
+            <describe>如：SPL智能人力资源平台-备案号等</describe>
+        </parameter>
+        <parameter name="帮助页面地址" key="farm2.config.sys.help.url" version="0.0.1" vtype="string" userable="false"
+                   scope="frontend">
+            <val>http://help.wcpknow.com/tagknows?tagkey=SPLZhiNengRenZiaiXXfJ</val>
+            <describe>系统帮助页面地址URL,为NONE时不展示</describe>
+        </parameter>
+        <parameter name="登录页公告内容" key="farm2.config.sys.tip.login.html" version="0.2.8" vtype="text"
+                   userable="false" scope="frontend">
+            <val>NONE</val>
+            <describe>在登录页面展示的公告内容,为NONE时不展示,支持html不可超过2000个字符</describe>
+        </parameter>
+        <parameter name="登录页演示账户" key="farm2.config.sys.login.demo.users" version="1.3.2" vtype="text"
+                   userable="false" scope="frontend">
+            <val>NONE</val>
+            <describe>
+                登录页左侧展示的演示账户（一键登录），为NONE或空时不展示。每个账户一个标签，格式：登录名|密码|描述。示例：sysadmin|111111|系统管理员（全部功能）,guest|111111|访客（只读演示）
+            </describe>
+        </parameter>
+        <parameter name="是否启用水印" key="farm2.config.sys.water.able" version="1.3.3" vtype="boolean"
+                   userable="false" scope="frontend">
+            <val>true</val>
+            <describe>登录后前台页面是否展示水印（系统名|登录名|日期）</describe>
+        </parameter>
+        <parameter name="系统首页地址URL" key="farm2.config.sys.home.url" version="0.4.4" vtype="text"
+                   userable="true" scope="frontend">
+            <val>/info</val>
+            <describe>默认的首页地址，如/info或/home</describe>
+        </parameter>
+    </group>
+    <group key="permissions" name="权限设置">
+        <parameter name="是否必须登录后访问" key="farm2.config.permission.login.need" version="0.1.9" vtype="boolean"
+                   userable="false" scope="frontend">
+            <val>true</val>
+            <describe>为true时允许用户不登录进行前台操作，为false时默认进入登录页面</describe>
+        </parameter>
+        <parameter name="知识可选分类数量上限" key="farm2.config.permission.know.type.num.max" version="0.3.1"
+                   vtype="number" userable="false" scope="frontend">
+            <val>2</val>
+            <describe>前台知识可以绑定分类的数量</describe>
+        </parameter>
+        <parameter name="密码复杂度校验模式" key="farm2.config.sys.password.valid.model" version="1.4.0" vtype="enum"
+                   userable="false" scope="frontend">
+            <val>sim</val>
+            <describe>
+                前端修改/设置密码时的复杂度校验模式：sim=简化（至少6位，限字母数字常见特殊字符）；stan=标准（至少6位且需同时包含大小写字母、数字、特殊字符）。仅前端校验，后端不强制
+            </describe>
+            <options>
+                <option value="sim" label="简化（至少6位，字母数字及常见特殊字符）"/>
+                <option value="stan" label="标准（大小写字母+数字+特殊字符）"/>
+            </options>
+        </parameter>
+        <parameter name="默认菜单权限" key="farm2.config.permission.default.menus" version="1.4.0" vtype="list"
+                   userable="false">
+            <val>NONE</val>
+            <describe>
+                用户登录后默认添加的前台菜单权限，添加菜单关键字多个用逗号分隔,无默认菜单时添加NONE,常用：CREAT_KNOW
+            </describe>
+        </parameter>
+        <parameter name="默认授权角色" key="farm2.config.permission.default.roles" version="0.20.0" vtype="list" userable="false">
+            <val>ROLE-EMP</val>
+            <describe>
+                所有用户登录后虚拟合并的默认角色，填角色KEYID（如 ROLE-xxxxxxxx），多个用逗号分隔，无则填 NONE。
+                仅自动合并这些角色配置的菜单树与动作权限，不写入用户角色关系；直接按用户角色判定的业务（如流程发起范围的角色匹配）不感知本参数。修改后用户需重新登录生效。
+            </describe>
+        </parameter>
+        <parameter name="是否允许自定义标签" key="farm2.config.permission.cdtag.able"
+                   version="0.4.9" vtype="boolean" userable="false">
+            <val>false</val>
+            <describe>如果不允许自定义标签，则用户在选择标签时，只能选择系统备选标签</describe>
+        </parameter>
+    </group>
+    <group key="wdap" name="wdap系统">
+        <parameter name="附件转换任务默认转换超时时间" key="farm2.config.wdap.task.timeout.default" version="0.2.2"
+                   vtype="number" userable="false">
+            <val>60</val>
+            <describe>默认超时时间，wdap附件转换任务中，当一个转换器执行时间超过该值时，抛出异常结束转换，单位（秒）
+            </describe>
+        </parameter>
+    </group>
+    <group key="system" name="系统行为">
+        <parameter name="是否允许新窗口打开页面" key="farm2.config.system.windows.new" version="1.2.3"
+                   vtype="boolean" userable="false" scope="frontend">
+            <val>false</val>
+            <describe>是否允许新窗口打开页面（知识分类打开知识、全文检索打开知识）</describe>
+        </parameter>
+        <parameter name="是否启用知识分类和标签的自定义业务类型" key="farm2.config.system.style.key.able"
+                   version="1.4.1"
+                   vtype="boolean" userable="false" scope="frontend">
+            <val>false</val>
+            <describe>是否启用知识分类和标签的业务类型（定制主题），在一下定制化场景下使用一般不启用</describe>
+        </parameter>
+        <parameter name="分类知识数量展示模式" key="farm2.config.business.type.num" version="1.4.0" vtype="enum"
+                   userable="false">
+            <val>1</val>
+            <describe>分类知识数量展示模式:0展示当前知识数量和下级more标记，1展示包含子分类全部知识数量</describe>
+            <options>
+                <option value="0" label="当前知识数量（带下级 more 标记）"/>
+                <option value="1" label="包含子分类的全部知识数量"/>
+            </options>
+        </parameter>
+        <parameter name="是否在页面导航栏展示检索框" key="farm2.config.system.head.search" version="1.2.3"
+                   vtype="boolean" userable="false" scope="frontend">
+            <val>false</val>
+            <describe>是否在页面导航栏展示检索框</describe>
+        </parameter>
+        <parameter name="是否默认展开编辑器中的AI侧边栏" key="farm2.config.system.editor.ai.open" version="1.2.4"
+                   vtype="boolean" userable="false" scope="frontend">
+            <val>true</val>
+            <describe>在知识编辑器中的AI侧边栏默认是否展开状态(前提是AI功能可用)</describe>
+        </parameter>
+        <parameter name="未登录状态启用AI" key="farm2.config.system.ai.offline.able" version="1.2.4"
+                   vtype="boolean" userable="false">
+            <val>true</val>
+            <describe>是否允许未登录使用AI</describe>
+        </parameter>
+        <parameter name="知识宽屏模式" key="farm2.config.web.wide.model" version="1.3.3" vtype="boolean"
+                   userable="false" scope="frontend">
+            <val>false</val>
+            <describe>前台知识浏览页是否使用宽屏（铺满视口宽度），false时内容区限制最大宽度1200px</describe>
+        </parameter>
+        <parameter name="推荐标签" key="farm2.config.web.recommend.tags" version="1.4.0" vtype="list"
+                   userable="false">
+            <val>NONE</val>
+            <describe>
+                前台首页推荐展示的标签，多个用逗号分隔，填标签名称或tagkey均可（需精确匹配，填错不生效）；无推荐时填NONE,当前修改当前参数后系统会有10分钟的缓存期
+            </describe>
+        </parameter>
+        <parameter name="列表默认每页条数" key="farm2.config.system.list.pagesize" version="0.19.0"
+                   vtype="enum" userable="false" scope="frontend">
+            <val>20</val>
+            <describe>后台列表默认每页显示条数，仅影响首次进入列表的默认档位；用户仍可在各列表分页器临时切换。可选 10/20/30/50</describe>
+            <options>
+                <option value="10" label="10 条/页"/>
+                <option value="20" label="20 条/页"/>
+                <option value="30" label="30 条/页"/>
+                <option value="50" label="50 条/页"/>
+            </options>
+        </parameter>
+        <parameter name="目标管理默认视图" key="farm2.config.perf.target.default.view" version="0.1.0"
+                   vtype="enum" userable="false" scope="frontend">
+            <val>map</val>
+            <describe>从菜单进入目标管理时的全局默认视图；用户进入页面后仍可临时切换，不保存个人偏好。可选 table=树表格、map=目标地图</describe>
+            <options>
+                <option value="table" label="树表格"/>
+                <option value="map" label="目标地图"/>
+            </options>
+        </parameter>
+        <parameter name="绩效周期归档目标目录" key="farm2.config.perf.cycle.archive.dir" version="0.1.2"
+                   vtype="string" userable="false">
+            <val></val>
+            <describe>已发布绩效周期归档包的服务端落盘根目录，仅后端使用。空白时系统启动自动生成并回填默认目录（perfArchive）；初始化失败或目录不可写时禁止归档。修改目录只影响新归档，不移动历史归档包。多实例部署须使用共享目录。</describe>
+        </parameter>
+    </group>
+    <group key="ai" name="AI">
+        <parameter name="AI节点JSON容错档" key="ai.json.tolerance" version="v0.8.7" vtype="enum"
+                   userable="false">
+            <val>standard</val>
+            <describe>
+                工作流 AI 节点返回 JSON 的容错策略：strict=仅直接解析/```json代码块；standard=默认，再加括号扫描/宽松语法/截断修复；lenient=再加按模板key正则打捞（有误捞风险）。值类型不匹配任何档位均算失败
+            </describe>
+            <options>
+                <option value="strict" label="严格（规范 JSON / 代码块）"/>
+                <option value="standard" label="标准（含扫描/宽松语法/截断修复）"/>
+                <option value="lenient" label="宽松（含正则打捞，有误捞风险）"/>
+            </options>
+        </parameter>
+        <parameter name="AI节点同步超时秒数" key="ai.node.timeout" version="v0.8.7" vtype="number"
+                   userable="false">
+            <val>60</val>
+            <describe>
+                工作流 AI 节点（智能应用/简单问答）同步执行的整体超时秒数；超时按失败处理（走失败边）。非法/非正值使用默认 60
+            </describe>
+</parameter>
+    </group>
+    <group key="graph" name="知识图谱">
+        <parameter name="图谱建边停用词" key="farm2.config.graph.stopwords" version="1.4.0" vtype="list"
+                   userable="false">
+            <val>NONE</val>
+            <describe>共现建边时忽略的停用词标签(标签名)，多个用逗号分隔。命中的标签不参与建边。NONE表示无停用词</describe>
+        </parameter>
+    </group>
+    <!--
+      开放平台（farm2-openplatform）：钉钉/企业微信统一口径，纯拉取 + 登录认证。
+      硬约束：全部默认关闭；模块只出接口不落库（零业务表），谁调用谁处理数据。
+    -->
+    <group key="openplatform" name="开放平台">
+        <!-- 企业微信 -->
+        <parameter name="启用企业微信" key="farm2.config.openplatform.wecom.state" scope="frontend" version="1.4.0"
+                   vtype="boolean" userable="false">
+            <val>false</val>
+            <describe>是否启用企业微信渠道（关闭后不装配拉取器、不发起任何外部调用，登录页按钮隐藏）</describe>
+        </parameter>
+        <parameter name="企业微信 corpId" key="farm2.config.openplatform.wecom.corpId" version="1.4.0" vtype="string"
+                   userable="false">
+            <val></val>
+            <describe>企业 ID（敏感信息，启用时必填），如：ww1234567890abcdef</describe>
+        </parameter>
+        <parameter name="企业微信 secret" key="farm2.config.openplatform.wecom.secret" version="1.4.0" vtype="string"
+                   userable="false">
+            <val></val>
+            <describe>自建应用 secret（敏感信息，启用时必填）</describe>
+        </parameter>
+        <!-- 钉钉 -->
+        <parameter name="启用钉钉渠道" key="farm2.config.openplatform.dingtalk.state" scope="frontend" version="0.0.6"
+                   vtype="boolean" userable="false">
+            <val>false</val>
+            <describe>是否启用钉钉渠道（关闭后不装配拉取器、不发起任何外部调用，登录页按钮隐藏）</describe>
+        </parameter>
+        <parameter name="钉钉 AppKey" key="farm2.config.openplatform.dingtalk.appKey" version="0.0.6" vtype="string"
+                   userable="false">
+            <val></val>
+            <describe>钉钉企业内部应用 AppKey（敏感信息，启用时必填），如：ding1234567890abcdef</describe>
+        </parameter>
+        <parameter name="钉钉 AppSecret" key="farm2.config.openplatform.dingtalk.appSecret" version="0.0.6" vtype="string"
+                   userable="false">
+            <val></val>
+            <describe>钉钉企业内部应用 AppSecret（敏感信息，启用时必填）</describe>
+        </parameter>
+        <parameter name="钉钉排班操作人" key="farm2.config.openplatform.dingtalk.opUserId" version="1.4.1"
+                   vtype="string" userable="false">
+            <val></val>
+            <describe>排班查询接口 op_user_id（可留空，留空时取待查人员首个 userId）</describe>
+        </parameter>
+        <!-- 取数口径 -->
+        <parameter name="保留原始报文" key="farm2.config.openplatform.rawData.enable" scope="frontend"
+                   version="0.0.6" vtype="boolean" userable="false">
+            <val>true</val>
+            <describe>是否保留第三方原始报文快照（写入考勤记录的 RAWDATA 列，便于事后追溯；关闭后不再存报文）</describe>
+        </parameter>
+    </group>
+    <!--
+      考勤（farm2-hr）：每日凌晨 2 点拉取近 N 天钉钉/企微打卡数据，按天级口径落库。
+      开放平台只负责取数，定时调度与落库由 farm2-hr 承担。
+    -->
+    <group key="hr" name="考勤">
+        <parameter name="启用考勤同步" key="farm2.config.hr.attendance.syncEnable" version="1.4.1"
+                   vtype="boolean" userable="false">
+            <val>false</val>
+            <describe>是否启用每日考勤同步（每日凌晨 2 点拉取近 N 天打卡数据并按天级口径落库）。关闭后不发起任何外部调用</describe>
+        </parameter>
+        <parameter name="考勤回溯天数" key="farm2.config.hr.attendance.windowDays" version="1.4.1"
+                   vtype="number" userable="false">
+            <val>31</val>
+            <describe>每次同步回溯的天数（默认 31 天），覆盖当月及上月考勤；企微接口单次最多 31 天</describe>
+        </parameter>
+    </group>
+</conf>

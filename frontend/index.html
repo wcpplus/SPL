@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--class="dark"-->
+<html lang="">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+  <title>Farm2</title>
+  <link rel="stylesheet" href="/css/loading.css" />
+  <!-- 全局错误处理与浏览器兼容性检测 -->
+  <link rel="stylesheet" href="/css/errorHandler.css" />
+</head>
+
+<body>
+  <div id="loading-mask">
+    <div class="loading-wrapper">
+      <span class="loading-dot loading-dot-spin"><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+  <!-- 全局错误处理与浏览器兼容性检测 -->
+  <script src="/js/errorHandler.js"></script>
+  <!--skc主版本-->
+  <!-- /farm2/ -->
+  <!-- http://192.168.31.43:8080/farm2/ -->
+  <!-- http://127.0.0.1:8080/farm2/ -->
+  <!-- http://local.wcpknow.com:8080/farm2/ -->
+  <!--
+  data-config-auth-jwt-model="local"  default
+  data-config-auth-jwt-model="cookie"
+  -->
+  <!--
+   data-config-xss-filter="false" default
+   data-config-xss-filter="true"
+  -->
+  <div id="app"
+    data-config-base-url="http://192.168.31.43:8180/farm2/"
+    data-config-auth-jwt-model="local"
+    data-config-xss-filter="true"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
