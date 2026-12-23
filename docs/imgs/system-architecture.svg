@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1220" viewBox="0 0 1600 1220" role="img" aria-labelledby="title desc">
+  <title id="title">SPL人力资源管理系统总体架构</title>
+  <desc id="desc">系统分为使用入口、Vue 前端应用、Spring Boot 后端服务以及数据与外部能力四层。后端由多个 Maven 业务模块组成一个主应用，使用 MySQL，默认 Lucene 检索，Elasticsearch、AI 模型和第三方平台按配置启用。</desc>
+
+  <defs>
+    <linearGradient id="headerGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#315BC7"/>
+      <stop offset="100%" stop-color="#5B86E5"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#20345E" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8A9AB8"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; }
+      .title { fill: #17233C; font-size: 36px; font-weight: 700; }
+      .subtitle { fill: #687791; font-size: 17px; }
+      .layer-title { fill: #23334F; font-size: 19px; font-weight: 700; }
+      .layer-note { fill: #72809A; font-size: 14px; }
+      .card-title { fill: #243450; font-size: 17px; font-weight: 700; }
+      .card-desc { fill: #74829A; font-size: 13px; }
+      .module-name { fill: #315BC7; font-size: 12px; font-weight: 600; letter-spacing: .2px; }
+      .flow-label { fill: #8390A7; font-size: 13px; }
+      .small-badge { fill: #5272C6; font-size: 11px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="1220" fill="#F4F7FC"/>
+  <circle cx="1510" cy="55" r="150" fill="#E9F0FF" opacity="0.75"/>
+  <circle cx="1550" cy="20" r="90" fill="#DDE8FF" opacity="0.65"/>
+
+  <!-- Header -->
+  <rect x="80" y="55" width="8" height="58" rx="4" fill="url(#headerGlow)"/>
+  <text x="108" y="91" class="title">SPL人力资源管理系统 · 总体架构</text>
+  <text x="110" y="124" class="subtitle">前后端分离，后端由 Maven 多模块组成统一主应用；数据与智能能力按配置扩展</text>
+  <rect x="1260" y="66" width="260" height="46" rx="23" fill="#FFFFFF" stroke="#DCE5F4"/>
+  <circle cx="1287" cy="89" r="6" fill="#4C78DD"/>
+  <text x="1303" y="95" fill="#4B5E7D" font-size="14" font-weight="600">SPL · Open Source</text>
+
+  <!-- 01 Entry layer -->
+  <rect x="80" y="160" width="1440" height="136" rx="18" fill="#FFFFFF" stroke="#DFE7F3" filter="url(#softShadow)"/>
+  <text x="110" y="195" class="layer-title"><tspan fill="#315BC7">01</tspan>　使用入口</text>
+  <text x="1490" y="194" text-anchor="end" class="layer-note">同一套系统，面向不同使用角色与外部系统</text>
+
+  <g>
+    <rect x="110" y="214" width="330" height="58" rx="11" fill="#F5F8FF" stroke="#DCE6FA"/>
+    <circle cx="140" cy="243" r="14" fill="#E2EBFF"/>
+    <rect x="132" y="236" width="16" height="12" rx="2" fill="none" stroke="#4269CF" stroke-width="1.8"/>
+    <path d="M137 252 H143" stroke="#4269CF" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="166" y="239" class="card-title">电脑浏览器</text>
+    <text x="166" y="258" class="card-desc">HR 管理后台、员工工作台</text>
+  </g>
+  <g>
+    <rect x="460" y="214" width="330" height="58" rx="11" fill="#F5F8FF" stroke="#DCE6FA"/>
+    <circle cx="490" cy="243" r="14" fill="#E2EBFF"/>
+    <rect x="484" y="233" width="12" height="20" rx="3" fill="none" stroke="#4269CF" stroke-width="1.8"/>
+    <circle cx="490" cy="249" r="1" fill="#4269CF"/>
+    <text x="516" y="239" class="card-title">移动端页面</text>
+    <text x="516" y="258" class="card-desc">移动 HR 视图与员工视图</text>
+  </g>
+  <g>
+    <rect x="810" y="214" width="330" height="58" rx="11" fill="#F5F8FF" stroke="#DCE6FA"/>
+    <circle cx="840" cy="243" r="14" fill="#E2EBFF"/>
+    <path d="M833 239 L829 243 L833 247 M847 239 L851 243 L847 247 M843 236 L837 250" fill="none" stroke="#4269CF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="866" y="239" class="card-title">开放 API</text>
+    <text x="866" y="258" class="card-desc">认证、组织、知识、绩效等接口</text>
+  </g>
+  <g>
+    <rect x="1160" y="214" width="330" height="58" rx="11" fill="#F5F8FF" stroke="#DCE6FA"/>
+    <circle cx="1190" cy="243" r="14" fill="#E2EBFF"/>
+    <path d="M1182 240 H1198 M1182 246 H1193" stroke="#4269CF" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="1216" y="239" class="card-title">钉钉 / 企业微信</text>
+    <text x="1216" y="258" class="card-desc">按配置接入组织与人员数据</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <line x1="800" y1="298" x2="800" y2="326" stroke="#8A9AB8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="818" y="301" width="132" height="22" rx="11" fill="#F4F7FC"/>
+  <text x="826" y="317" class="flow-label">HTTPS / JSON</text>
+
+  <!-- 02 Frontend layer -->
+  <rect x="80" y="334" width="1440" height="190" rx="18" fill="#EDF3FF" stroke="#D5E1F8"/>
+  <text x="110" y="369" class="layer-title"><tspan fill="#315BC7">02</tspan>　前端应用</text>
+  <text x="1490" y="368" text-anchor="end" class="layer-note">Vue 3 · TypeScript · Vite · Element Plus · Pinia · Vue Router</text>
+
+  <g>
+    <rect x="110" y="389" width="215" height="104" rx="12" fill="#FFFFFF" stroke="#DCE6F7"/>
+    <rect x="110" y="389" width="4" height="104" rx="2" fill="#5279DA"/>
+    <text x="132" y="421" class="card-title">HR 与员工</text>
+    <text x="132" y="447" class="card-desc">组织人事</text>
+    <text x="132" y="468" class="card-desc">员工档案与工作台</text>
+  </g>
+  <g>
+    <rect x="343" y="389" width="215" height="104" rx="12" fill="#FFFFFF" stroke="#DCE6F7"/>
+    <rect x="343" y="389" width="4" height="104" rx="2" fill="#5279DA"/>
+    <text x="365" y="421" class="card-title">绩效与人才</text>
+    <text x="365" y="447" class="card-desc">目标、考核与点评</text>
+    <text x="365" y="468" class="card-desc">人才盘点</text>
+  </g>
+  <g>
+    <rect x="576" y="389" width="215" height="104" rx="12" fill="#FFFFFF" stroke="#DCE6F7"/>
+    <rect x="576" y="389" width="4" height="104" rx="2" fill="#5279DA"/>
+    <text x="598" y="421" class="card-title">流程中心</text>
+    <text x="598" y="447" class="card-desc">流程发起与待办</text>
+    <text x="598" y="468" class="card-desc">审批与流程实例</text>
+  </g>
+  <g>
+    <rect x="809" y="389" width="215" height="104" rx="12" fill="#FFFFFF" stroke="#DCE6F7"/>
+    <rect x="809" y="389" width="4" height="104" rx="2" fill="#5279DA"/>
+    <text x="831" y="421" class="card-title">知识与协同</text>
+    <text x="831" y="447" class="card-desc">文档、标签与搜索</text>
+    <text x="831" y="468" class="card-desc">文件预览与消息</text>
+  </g>
+  <g>
+    <rect x="1042" y="389" width="215" height="104" rx="12" fill="#FFFFFF" stroke="#DCE6F7"/>
+    <rect x="1042" y="389" width="4" height="104" rx="2" fill="#5279DA"/>
+    <text x="1064" y="421" class="card-title">AI 应用</text>
+    <text x="1064" y="447" class="card-desc">智能体对话</text>
+    <text x="1064" y="468" class="card-desc">模型与流程编排</text>
+  </g>
+  <g>
+    <rect x="1275" y="389" width="215" height="104" rx="12" fill="#FFFFFF" stroke="#DCE6F7"/>
+    <rect x="1275" y="389" width="4" height="104" rx="2" fill="#5279DA"/>
+    <text x="1297" y="421" class="card-title">系统管理</text>
+    <text x="1297" y="447" class="card-desc">用户、角色与权限</text>
+    <text x="1297" y="468" class="card-desc">字典、参数与日志</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <line x1="800" y1="532" x2="800" y2="560" stroke="#8A9AB8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="818" y="535" width="190" height="22" rx="11" fill="#F4F7FC"/>
+  <text x="826" y="551" class="flow-label">REST 接口 / 鉴权与业务请求</text>
+
+  <!-- 03 Backend layer -->
+  <rect x="80" y="568" width="1440" height="322" rx="18" fill="#FFFFFF" stroke="#DFE7F3" filter="url(#softShadow)"/>
+  <text x="110" y="603" class="layer-title"><tspan fill="#315BC7">03</tspan>　后端服务</text>
+  <text x="1490" y="602" text-anchor="end" class="layer-note">Java 17 · Spring Boot 3.4 · Spring Security · MyBatis</text>
+
+  <rect x="110" y="622" width="1380" height="52" rx="10" fill="#243F82"/>
+  <text x="134" y="654" fill="#FFFFFF" font-size="16" font-weight="600">farm2-main 主应用</text>
+  <circle cx="283" cy="648" r="3" fill="#9CB5F2"/>
+  <text x="300" y="654" fill="#DCE6FF" font-size="14">统一接口</text>
+  <text x="410" y="654" fill="#93A9DF" font-size="14">|</text>
+  <text x="434" y="654" fill="#DCE6FF" font-size="14">JWT / Cookie 认证与权限控制</text>
+  <text x="725" y="654" fill="#93A9DF" font-size="14">|</text>
+  <text x="749" y="654" fill="#DCE6FF" font-size="14">异常处理与系统配置</text>
+  <text x="985" y="654" fill="#93A9DF" font-size="14">|</text>
+  <text x="1009" y="654" fill="#DCE6FF" font-size="14">定时任务与事件处理</text>
+
+  <!-- Backend module cards row 1 -->
+  <g>
+    <rect x="110" y="694" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="130" y="723" class="card-title">组织与权限</text>
+    <text x="130" y="747" class="module-name">farm2-base · farm2-auth</text>
+  </g>
+  <g>
+    <rect x="460" y="694" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="480" y="723" class="card-title">人事基础</text>
+    <text x="480" y="747" class="module-name">farm2-hr</text>
+  </g>
+  <g>
+    <rect x="810" y="694" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="830" y="723" class="card-title">绩效闭环</text>
+    <text x="830" y="747" class="module-name">farm2-perf</text>
+  </g>
+  <g>
+    <rect x="1160" y="694" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="1180" y="723" class="card-title">流程与表单</text>
+    <text x="1180" y="747" class="module-name">farm2-flow · farm2-form</text>
+  </g>
+
+  <!-- Backend module cards row 2 -->
+  <g>
+    <rect x="110" y="782" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="130" y="811" class="card-title">知识与文件</text>
+    <text x="130" y="835" class="module-name">farm2-know · farm2-files</text>
+  </g>
+  <g>
+    <rect x="460" y="782" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="480" y="811" class="card-title">AI 与搜索</text>
+    <text x="480" y="835" class="module-name">farm2-ai · farm2-search</text>
+  </g>
+  <g>
+    <rect x="810" y="782" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="830" y="811" class="card-title">报表与协同</text>
+    <text x="830" y="835" class="module-name">farm2-report · farm2-social</text>
+  </g>
+  <g>
+    <rect x="1160" y="782" width="330" height="72" rx="10" fill="#F7F9FE" stroke="#E1E8F5"/>
+    <text x="1180" y="811" class="card-title">开放与外部集成</text>
+    <text x="1180" y="835" class="module-name">farm2-openplatform · farm2-external</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <line x1="800" y1="894" x2="800" y2="922" stroke="#8A9AB8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="818" y="897" width="218" height="22" rx="11" fill="#F4F7FC"/>
+  <text x="826" y="913" class="flow-label">JDBC / 文件读写 / 外部服务调用</text>
+
+  <!-- 04 Infrastructure layer -->
+  <rect x="80" y="930" width="1440" height="218" rx="18" fill="#F0F6F5" stroke="#D6E5E1"/>
+  <text x="110" y="965" class="layer-title"><tspan fill="#2E776B">04</tspan>　数据与外部能力</text>
+  <text x="1490" y="964" text-anchor="end" class="layer-note">默认依赖可支撑本地运行，其余能力按业务需要配置</text>
+
+  <g>
+    <rect x="110" y="985" width="215" height="100" rx="12" fill="#FFFFFF" stroke="#D9E7E3"/>
+    <text x="130" y="1017" class="card-title">MySQL 8</text>
+    <text x="130" y="1043" class="card-desc">组织、人事、绩效</text>
+    <text x="130" y="1064" class="card-desc">流程与业务数据</text>
+  </g>
+  <g>
+    <rect x="343" y="985" width="215" height="100" rx="12" fill="#FFFFFF" stroke="#D9E7E3"/>
+    <text x="363" y="1017" class="card-title">搜索引擎</text>
+    <rect x="475" y="997" width="62" height="20" rx="10" fill="#EDF3FF"/>
+    <text x="506" y="1011" text-anchor="middle" class="small-badge">可切换</text>
+    <text x="363" y="1043" class="card-desc">Lucene（默认）</text>
+    <text x="363" y="1064" class="card-desc">Elasticsearch（可选）</text>
+  </g>
+  <g>
+    <rect x="576" y="985" width="215" height="100" rx="12" fill="#FFFFFF" stroke="#D9E7E3"/>
+    <text x="596" y="1017" class="card-title">文件与附件</text>
+    <text x="596" y="1043" class="card-desc">文档、图片及附件</text>
+    <text x="596" y="1064" class="card-desc">上传、下载与预览</text>
+  </g>
+  <g>
+    <rect x="809" y="985" width="215" height="100" rx="12" fill="#FFFFFF" stroke="#D9E7E3"/>
+    <text x="829" y="1017" class="card-title">Ehcache</text>
+    <text x="829" y="1043" class="card-desc">系统缓存</text>
+    <text x="829" y="1064" class="card-desc">热点数据访问加速</text>
+  </g>
+  <g>
+    <rect x="1042" y="985" width="215" height="100" rx="12" fill="#FFFFFF" stroke="#D9E7E3"/>
+    <text x="1062" y="1017" class="card-title">AI 模型服务</text>
+    <rect x="1174" y="997" width="62" height="20" rx="10" fill="#EDF3FF"/>
+    <text x="1205" y="1011" text-anchor="middle" class="small-badge">按配置</text>
+    <text x="1062" y="1043" class="card-desc">大模型与智能体能力</text>
+    <text x="1062" y="1064" class="card-desc">通过适配层接入</text>
+  </g>
+  <g>
+    <rect x="1275" y="985" width="215" height="100" rx="12" fill="#FFFFFF" stroke="#D9E7E3"/>
+    <text x="1295" y="1017" class="card-title">第三方平台</text>
+    <rect x="1407" y="997" width="62" height="20" rx="10" fill="#EDF3FF"/>
+    <text x="1438" y="1011" text-anchor="middle" class="small-badge">可选</text>
+    <text x="1295" y="1043" class="card-desc">钉钉 / 企业微信</text>
+    <text x="1295" y="1064" class="card-desc">组织与人事数据对接</text>
+  </g>
+
+  <text x="110" y="1116" fill="#6E817D" font-size="13">说明：本图描述当前仓库的逻辑分层与主要模块，不代表必须采用多机部署；AI、Elasticsearch、开放平台等能力以实际配置和授权为准。</text>
+
+  <!-- Footer -->
+  <line x1="80" y1="1174" x2="1520" y2="1174" stroke="#DEE6F1"/>
+  <text x="80" y="1200" fill="#8793A8" font-size="13">SPL人力资源管理系统 · 让组织、人才与绩效管理形成闭环</text>
+  <text x="1520" y="1200" text-anchor="end" fill="#8793A8" font-size="13">系统架构示意图</text>
+</svg>

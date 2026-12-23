@@ -14,7 +14,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue?style=flat-square)](./LICENSE)
 
-[项目简介](#intro) · [界面预览](#preview) · [功能特性](#features) · [技术栈](#tech-stack) · [快速开始](#quick-start) · [目录结构](#structure) · [常见问题](#faq) · [开源协议](#license)
+[项目简介](#intro) · [界面预览](#preview) · [功能特性](#features) · [技术栈](#tech-stack) · [系统架构](#architecture) · [快速开始](#quick-start) · [目录结构](#structure) · [常见问题](#faq) · [开源协议](#license)
 
 </div>
 
@@ -153,19 +153,15 @@
 - **数据层**：MySQL 存储业务数据；Lucene 或 Elasticsearch 提供检索能力。
 - **扩展能力**：按配置接入 AI 模型、文件存储、报表和企业微信 / 钉钉等平台。
 
-<div align="center">
+<p align="center">
+  <img src="docs/imgs/system-architecture.png" alt="SPL人力资源管理系统总体架构图" width="100%">
+</p>
 
-🖼️ **系统架构图占位（06）**
-
-建议文件：`docs/imgs/06-architecture.png`
-
-</div>
-
-<!--
-架构图上传后，可替换为：
-
-![SPL 系统架构图](docs/imgs/06-architecture.png)
--->
+<p align="center">
+  <sub>上图为当前仓库的逻辑分层与主要模块示意，不代表必须采用多机部署。</sub>
+  <br>
+  <a href="docs/imgs/system-architecture.svg">查看 SVG 矢量版</a>
+</p>
 
 ---
 
@@ -367,6 +363,8 @@ OSPL/
 │       ├── store/                   # Pinia 状态管理
 │       ├── service/                 # 接口请求与服务封装
 │       └── assets/                  # 样式、图片等资源
+├── docs/
+│   └── imgs/                        # README 系统截图与架构图（PNG / SVG）
 ├── sql/
 │   ├── spl.sql                      # 数据库结构与基础数据
 │   ├── init.sql                     # 可选补充种子数据
