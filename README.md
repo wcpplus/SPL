@@ -14,7 +14,11 @@
 [![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue?style=flat-square)](./LICENSE)
 
-[项目简介](#intro) · [界面预览](#preview) · [功能特性](#features) · [技术栈](#tech-stack) · [系统架构](#architecture) · [快速开始](#quick-start) · [目录结构](#structure) · [常见问题](#faq) · [开源协议](#license)
+[项目简介](#intro) · [下载与交流](#download) · [界面预览](#preview) · [功能特性](#features) · [技术栈](#tech-stack) · [系统架构](#architecture) · [快速开始](#quick-start) · [目录结构](#structure) · [常见问题](#faq) · [开源协议](#license)
+
+[![一键安装包下载](https://img.shields.io/badge/📦_一键安装包-加QQ群获取-FF6A00?style=for-the-badge&logo=tencentqq&logoColor=white)](https://qm.qq.com/q/dSVPA4h5p6)
+[![产品交流群](https://img.shields.io/badge/💬_产品交流群-点击加入-12B7F5?style=for-the-badge&logo=tencentqq&logoColor=white)](https://qm.qq.com/q/7MsLURVyIE)
+[![官方网站](https://img.shields.io/badge/🌐_官方网站-skc.wcpknow.com-1F6FEB?style=for-the-badge)](http://skc.wcpknow.com/spl)
 
 </div>
 
@@ -31,6 +35,22 @@
 本仓库采用**前后端分离 + 后端 Maven 多模块**结构：前端按页面、组件和状态管理拆分，后端按业务领域划分模块，便于阅读、调试和二次开发。
 
 > 🚧 项目正在持续迭代，部分业务能力和配套文档仍在完善中。欢迎通过 [Issue](https://gitee.com/macplus/OSPL/issues) 反馈问题，或提交 Pull Request 参与共建。
+
+---
+
+<a id="download"></a>
+
+## 📦 下载与交流
+
+不想本地编译、想直接体验一键安装包，或者希望和官方及其他用户交流，都可以通过下面的入口找到我们：
+
+| 入口 | 用途说明 | 直达链接 |
+| :--- | :--- | :--- |
+| 📦 **一键安装包下载** | 加入 QQ 群 **【SPL资源下载】**，在群文件 / 群公告中获取一键安装包及配套资源 | [点击加入 QQ 群【SPL资源下载】](https://qm.qq.com/q/dSVPA4h5p6) |
+| 💬 **产品交流群** | 加入 QQ 群 **【SPL产品交流群】**，交流产品使用、反馈问题、提出功能建议 | [点击加入 QQ 群【SPL产品交流群】](https://qm.qq.com/q/7MsLURVyIE) |
+| 🌐 **官方网站** | 了解产品介绍、最新动态与更多官方资源 | [http://skc.wcpknow.com/spl](http://skc.wcpknow.com/spl) |
+
+> 💡 小提示：QQ 加群链接需要在安装了 QQ 的电脑或手机上打开；如果点击没有反应，可以把链接复制到浏览器地址栏打开，或直接在 QQ 中搜索对应的群名申请加入。
 
 ---
 
